@@ -1,0 +1,383 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#12071e">
+<title>For My Laddu — 2027 ✨</title>
+<style>
+:root{
+  --gold:#f7d98c;
+  --rose:#ff7eb6;
+  --violet:#b48cff;
+  --bg1:#160824;
+  --bg2:#090510;
+  --ink:#f7f1ff;
+}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;background:radial-gradient(circle at 18% 12%,#4a1d63 0,transparent 42%),radial-gradient(circle at 85% 82%,#32114b 0,transparent 45%),linear-gradient(160deg,var(--bg1),var(--bg2));color:var(--ink);font-family:Georgia,"Times New Roman",serif;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.22;background-image:radial-gradient(#fff 1px,transparent 1px);background-size:28px 28px;z-index:0}
+#fx{position:fixed;inset:0;pointer-events:none;z-index:1}
+#bar{position:fixed;top:0;left:0;height:4px;width:0;z-index:20;background:linear-gradient(90deg,var(--violet),var(--gold),var(--rose));transition:width .45s ease;box-shadow:0 0 16px #f7d98c88}
+
+.topbar{position:fixed;top:12px;left:50%;transform:translateX(-50%);z-index:15;display:flex;gap:8px;align-items:center;padding:6px 12px;border-radius:999px;background:rgba(20,10,34,.72);backdrop-filter:blur(10px);border:1px solid rgba(247,217,140,.35);font:600 12px Arial,sans-serif}
+.topbar button{margin:0;padding:6px 12px;font-size:11px;letter-spacing:.6px}
+.timer{color:var(--gold);padding:0 6px;font-variant-numeric:tabular-nums}
+
+main{position:relative;z-index:5;min-height:100svh;display:grid;place-items:center;padding:70px 14px 56px;perspective:1200px}
+.scene{display:none;width:min(820px,100%);animation:rise .7s cubic-bezier(.2,.85,.25,1)}
+.scene.active{display:block}
+@keyframes rise{from{opacity:0;transform:translateY(26px) rotateX(8deg) scale(.97)}to{opacity:1;transform:none}}
+
+.card3d{
+  position:relative;
+  padding:clamp(22px,5vw,44px);
+  border-radius:28px;
+  background:linear-gradient(155deg,rgba(45,20,72,.88),rgba(17,9,30,.92));
+  border:1px solid rgba(247,217,140,.38);
+  box-shadow:0 28px 80px rgba(0,0,0,.65),inset 0 0 32px rgba(180,140,255,.12);
+  transform-style:preserve-3d;
+  transition:transform .25s ease;
+  text-align:center;
+}
+.tag{font:700 11px Arial,sans-serif;letter-spacing:3.2px;text-transform:uppercase;color:var(--gold)}
+h1{font-size:clamp(36px,9vw,72px);line-height:1.05;margin:14px 0;color:var(--gold);text-shadow:0 0 28px rgba(247,217,140,.4)}
+h2{font-size:clamp(26px,6.5vw,44px);line-height:1.15;margin:12px 0;color:#f5e4ff}
+p{font:15px/1.8 Arial,sans-serif;color:#ebe1f7;max-width:620px;margin:12px auto}
+.muted{font-size:12px;color:#c3b2d9}
+
+button{
+  border:1px solid rgba(247,217,140,.75);
+  border-radius:999px;
+  padding:13px 24px;
+  margin:8px 6px;
+  background:linear-gradient(120deg,#5b2478,#29103f);
+  color:#fff;
+  font:700 12px/1 Arial,sans-serif;
+  letter-spacing:1.2px;
+  cursor:pointer;
+  box-shadow:0 10px 26px rgba(0,0,0,.45);
+  transition:.2s transform,.2s box-shadow;
+}
+button:hover{transform:translateY(-3px);box-shadow:0 0 24px rgba(247,217,140,.4)}
+button.ghost{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.28)}
+
+/* 3D Photo Stage */
+.stage{margin:20px auto 12px;max-width:520px;transform-style:preserve-3d}
+.frame3d{
+  background:linear-gradient(180deg,#fffaf2,#f3e5d0);
+  color:#341b38;
+  padding:14px 14px 18px;
+  border-radius:20px;
+  box-shadow:0 24px 55px rgba(0,0,0,.6),0 0 0 1px rgba(247,217,140,.5);
+  transform:rotateY(var(--ry,0deg)) rotateX(var(--rx,0deg));
+  transition:transform .35s ease;
+}
+.frame3d img{width:100%;height:clamp(260px,54vw,430px);object-fit:cover;object-position:center 22%;border-radius:14px;display:block;background:#1b0f26}
+.cap-title{margin-top:12px;font:700 13px Arial,sans-serif;color:#7a2b6d;letter-spacing:.4px}
+.cap-ny{margin-top:6px;font:italic 16px/1.55 Georgia,serif;color:#2e1733}
+.dots{display:flex;justify-content:center;gap:7px;margin:14px 0;flex-wrap:wrap}
+.dot{width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,.25);border:none;padding:0;margin:0;cursor:pointer}
+.dot.active{width:24px;border-radius:999px;background:var(--gold)}
+
+video.reel{width:100%;max-height:460px;border-radius:18px;background:#050308;border:1px solid rgba(247,217,140,.45);margin-top:12px}
+
+.env{font-size:94px;display:inline-block;cursor:pointer;filter:drop-shadow(0 0 22px rgba(255,126,182,.55));animation:pulse 2s infinite}
+@keyframes pulse{50%{transform:scale(1.1)}}
+.letter{display:none;text-align:left;background:#fff8ee;color:#3d2242;border-radius:18px;padding:24px;margin:18px auto;font:15px/1.85 Arial,sans-serif;box-shadow:0 18px 45px rgba(0,0,0,.55);border-left:5px solid var(--rose)}
+.letter.open{display:block;animation:rise .6s ease}
+
+.reply-box{margin-top:18px;text-align:left;background:rgba(255,255,255,.06);border:1px solid rgba(247,217,140,.35);border-radius:20px;padding:18px}
+textarea{width:100%;min-height:115px;border-radius:14px;border:1px solid rgba(247,217,140,.45);background:rgba(10,5,18,.75);color:#fff;padding:12px 14px;font:14px/1.6 Arial,sans-serif;resize:vertical}
+.status{font:600 12px Arial,sans-serif;color:var(--gold);min-height:18px;margin-top:8px}
+@media(max-width:520px){.topbar{gap:4px;padding:5px 8px}.topbar button{padding:5px 9px;font-size:10px}}
+</style>
+</head>
+<body>
+<div id="bar"></div>
+<canvas id="fx"></canvas>
+
+<div class="topbar">
+  <button class="ghost" onclick="prevScene()">←</button>
+  <span class="timer" id="clock">00:00</span>
+  <button class="ghost" id="autoBtn" onclick="toggleAuto()">Pause</button>
+  <button class="ghost" onclick="toggleMusic()" id="musicBtn">Music: Off</button>
+  <button class="ghost" onclick="nextScene()">→</button>
+</div>
+
+<main>
+  <!-- 0: Intro -->
+  <section class="scene active" id="s0">
+    <div class="card3d" data-tilt>
+      <div class="tag">2027 • Made With Heart</div>
+      <div style="font-size:64px">💜✨</div>
+      <h1>Hey, Laddu!</h1>
+      <p>Oye Sonam madam… ye koi normal link nahi hai. Thodi hasi, thodi nok-jhok, aur dher saara pyaar — sab ek jagah pack kiya hai sirf tumhare liye. 😌❤️</p>
+      <button onclick="startJourney()">BEGIN OUR 2027 STORY ✨</button>
+      <div class="muted">Best feel ke liye auto-story ~2–3 min chalegi (kabhi bhi pause/next kar sakti ho).</div>
+    </div>
+  </section>
+
+  <!-- 1: 10 Photos 3D Reel -->
+  <section class="scene" id="s1">
+    <div class="card3d" data-tilt>
+      <div class="tag">10 Memories • 10 New Year Wishes</div>
+      <h2>Our 3D Memory Reel, Laddu 📸</h2>
+      <div class="stage">
+        <div class="frame3d" id="frame3d">
+          <img id="photoEl" src="photo-1.jpg" alt="Memory photo">
+          <div class="cap-title" id="capTitle"></div>
+          <div class="cap-ny" id="capNy"></div>
+        </div>
+      </div>
+      <div class="dots" id="dots"></div>
+      <div>
+        <button class="ghost" onclick="prevPhoto()">Prev Photo</button>
+        <button class="ghost" onclick="nextPhoto()">Next Photo</button>
+        <button onclick="go(2)">VIDEO DEKHO 🎬</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2: Video -->
+  <section class="scene" id="s2">
+    <div class="card3d" data-tilt>
+      <div class="tag">Cinema Moment</div>
+      <h2>Press Play, Meri Laddu 🎥</h2>
+      <p>Ek chhota sa moving surprise — kyunki tumhari hasi pause button ke layak nahi hai.</p>
+      <video class="reel" controls playsinline preload="metadata" onerror="document.getElementById('vidNote').textContent='Tip: Agar video abhi upload nahi hui to GitHub root mein our-video.mp4 (<25MB) daal dena.'">
+        <source src="our-video.mp4" type="video/mp4">
+      </video>
+      <div class="muted" id="vidNote" style="margin-top:8px"></div>
+      <button onclick="go(3)">OPEN SECRET LETTER 💌</button>
+    </div>
+  </section>
+
+  <!-- 3: Letter + Reply Box -->
+  <section class="scene" id="s3">
+    <div class="card3d" data-tilt>
+      <div class="tag">Confidential • Only For Sonam</div>
+      <h2>Tap The Envelope 💌</h2>
+      <div class="env" role="button" tabindex="0" onclick="openLetter()">💌</div>
+
+      <div class="letter" id="letter">
+        <strong>Dear Laddu (Sonam) ❤️</strong><br><br>
+        Happy New Year 2027, madam! 😂🎆<br><br>
+        Sach bolun? Tum jitna tang karti ho na, kabhi-kabhi lagta hai tumhara complaint box khol loon… par jaise hi tumhari smile yaad aati hai, saara gussa hawa ho jaata hai. 😜<br><br>
+        Thoda emotional bhi hoon aaj — thank you meri zindagi ko itna warm, real aur special banane ke liye. Tum sirf meri gf nahi ho, meri sukoon wali jagah ho. 2027 mein tumhare saare sapne poore hon, aur main har mod par tumhare saath khada rahoon.<br><br>
+        <strong>Hamesha tumhara,<br>Your Person 💜</strong>
+      </div>
+
+      <div class="reply-box">
+        <div class="tag" style="margin-bottom:8px">Apni Baat Yahan Likho (Main Dekh Sakoon)</div>
+        <p class="muted" style="margin:0 0 10px">Laddu, 2027 ke liye tumhara wish, complaint ya dil ki baat yahan likh do — neeche se mujhe bhej dena.</p>
+        <textarea id="replyText" placeholder="Yahan likho... (e.g., Happy New Year! Tum bhi kam tang kiya karo 😂❤️)"></textarea>
+        <div style="margin-top:10px">
+          <button onclick="saveReply()">SAVE REPLY</button>
+          <button class="ghost" onclick="copyReply()">COPY TEXT</button>
+          <button class="ghost" onclick="downloadReply()">DOWNLOAD .TXT</button>
+          <button onclick="sendWhatsApp()">SEND ON WHATSAPP</button>
+        </div>
+        <div class="status" id="replyStatus"></div>
+      </div>
+
+      <button style="margin-top:14px" onclick="go(4)">GRAND FINALE ✨</button>
+    </div>
+  </section>
+
+  <!-- 4: Finale -->
+  <section class="scene" id="s4">
+    <div class="card3d" data-tilt>
+      <div class="tag">Forever & Always</div>
+      <h1>Happy New Year<br>2027, Laddu!</h1>
+      <p>Laugh harder, dream bigger, keep annoying me — and never stop shining. 💖💜💛</p>
+      <button onclick="burst(140)">MORE FIREWORKS 🎆</button>
+      <button class="ghost" onclick="go(0)">REPLAY ↻</button>
+    </div>
+  </section>
+</main>
+
+<script>
+const WHATSAPP_NUMBER = "917014467721";
+
+const MEMORIES = [
+  {src:"photo-1.jpg", title:"Memory 01 • Beginning of us", ny:"2027 mein har subah tumhari ek pyaari si muskaan se shuru ho, Laddu. ☀️❤️"},
+  {src:"photo-2.jpg", title:"Memory 02 • Full filmy mood", ny:"Naye saal mein drama kam aur hamari yaadein zyada hon! 🎬😂"},
+  {src:"photo-3.jpg", title:"Memory 03 • Side by side", ny:"Duniya badalti rahe, bas tumhara haath mere haath mein rahe. 🤝💜"},
+  {src:"photo-4.jpg", title:"Memory 04 • That smile", ny:"Tumhari smile 2027 ka sabse mehenga aur best gift hai. ✨😊"},
+  {src:"photo-5.jpg", title:"Memory 05 • Cartoon energy", ny:"Bade ho jaayein ya nahi, bachpana kabhi khatam na ho! 😜🎉"},
+  {src:"photo-6.jpg", title:"Memory 06 • Celebration vibes", ny:"Har chhote din ko bhi festival banake manayenge is saal. 🎂🥂"},
+  {src:"photo-7.jpg", title:"Memory 07 • Quiet comfort", ny:"Shोर mein bhi tum meri sabse shaant aur pyaari aadat ho. 🌙💗"},
+  {src:"photo-8.jpg", title:"Memory 08 • Nok-jhok queen", ny:"2027 mein bhi tum jeetogi, bas mujhe thoda chance de dena. 😂👑"},
+  {src:"photo-9.jpg", title:"Memory 09 • Golden chapter", ny:"Tumhari aankhon ki chamak kabhi kam na ho, meri jaan. 🌟💛"},
+  {src:"photo-10.jpg", title:"Memory 10 • Still my favourite", ny:"Saal badla hai, pyaar aur gehra hua hai — Happy 2027, Laddu! ❤️🎆"}
+];
+
+let sceneIdx = 0, photoIdx = 0, autoPlay = true, elapsed = 0, autoTimer = null, photoTimer = null;
+const totalScenes = 5;
+
+function go(n){
+  document.getElementById("s"+sceneIdx).classList.remove("active");
+  sceneIdx = (n + totalScenes) % totalScenes;
+  document.getElementById("s"+sceneIdx).classList.add("active");
+  document.getElementById("bar").style.width = ((sceneIdx+1)/totalScenes*100) + "%";
+  if(sceneIdx === 1) renderPhoto();
+  if(sceneIdx === 4) burst(110);
+  scrollTo({top:0,behavior:"smooth"});
+}
+function nextScene(){ go(sceneIdx+1); }
+function prevScene(){ go(sceneIdx-1); }
+
+function renderPhoto(){
+  const m = MEMORIES[photoIdx];
+  const img = document.getElementById("photoEl");
+  img.src = m.src;
+  img.alt = m.title;
+  document.getElementById("capTitle").textContent = m.title;
+  document.getElementById("capNy").textContent = "“" + m.ny + "”";
+  document.querySelectorAll(".dot").forEach((d,i)=>d.classList.toggle("active", i===photoIdx));
+}
+function nextPhoto(){ photoIdx = (photoIdx+1)%MEMORIES.length; renderPhoto(); }
+function prevPhoto(){ photoIdx = (photoIdx-1+MEMORIES.length)%MEMORIES.length; renderPhoto(); }
+
+const dotsBox = document.getElementById("dots");
+MEMORIES.forEach((_,i)=>{
+  const b = document.createElement("button");
+  b.className = "dot" + (i===0?" active":"");
+  b.onclick = ()=>{ photoIdx=i; renderPhoto(); };
+  dotsBox.appendChild(b);
+});
+
+function startJourney(){ burst(90); toggleMusic(true); go(1); }
+function openLetter(){ document.getElementById("letter").classList.add("open"); burst(55); }
+
+function toggleAuto(){
+  autoPlay = !autoPlay;
+  document.getElementById("autoBtn").textContent = autoPlay ? "Pause" : "Auto";
+}
+
+setInterval(()=>{
+  if(!autoPlay) return;
+  elapsed++;
+  const mm = String(Math.floor(elapsed/60)).padStart(2,"0");
+  const ss = String(elapsed%60).padStart(2,"0");
+  document.getElementById("clock").textContent = mm+":"+ss;
+},1000);
+
+// ~2.5-3 min pacing across photos + scenes
+photoTimer = setInterval(()=>{
+  if(!autoPlay) return;
+  if(sceneIdx === 1){
+    if(photoIdx < MEMORIES.length - 1) nextPhoto();
+    else go(2);
+  }
+}, 11500);
+
+autoTimer = setInterval(()=>{
+  if(!autoPlay) return;
+  if(sceneIdx === 0 && elapsed >= 10) go(1);
+  if(sceneIdx === 3 && document.getElementById("letter").classList.contains("open") && elapsed >= 175) go(4);
+}, 2000);
+
+// Reply Box helpers
+const replyEl = document.getElementById("replyText");
+const statusEl = document.getElementById("replyStatus");
+replyEl.value = localStorage.getItem("laddu_2027_reply") || "";
+
+function saveReply(){
+  localStorage.setItem("laddu_2027_reply", replyEl.value.trim());
+  statusEl.textContent = "Saved in browser! Ab Copy, Download ya WhatsApp se bhej do.";
+}
+function copyReply(){
+  const txt = replyEl.value.trim();
+  if(!txt){ statusEl.textContent = "Pehle kuch likh lo Laddu!"; return; }
+  navigator.clipboard?.writeText(txt);
+  saveReply();
+  statusEl.textContent = "Copied! Paste karke bhej sakti ho.";
+}
+function downloadReply(){
+  const txt = replyEl.value.trim() || "(Empty)";
+  const blob = new Blob(["Laddu 2027 Reply:\n\n"+txt],{type:"text/plain"});
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "laddu-2027-reply.txt";
+  a.click();
+  statusEl.textContent = "Downloaded laddu-2027-reply.txt";
+}
+function sendWhatsApp(){
+  const txt = replyEl.value.trim();
+  if(!txt){ statusEl.textContent = "Pehle apna message likh lo!"; return; }
+  saveReply();
+  const msg = encodeURIComponent("Happy New Year 2027 ❤️ Meri baat: " + txt);
+  const url = WHATSAPP_NUMBER ? `https://wa.me/${WHATSAPP_NUMBER}?text=${msg}` : `https://wa.me/?text=${msg}`;
+  window.open(url, "_blank");
+}
+
+// Soft ambient synth music (no external MP3 needed)
+let audioCtx=null, musicOn=false, musicInt=null;
+function toggleMusic(forceOn){
+  const want = typeof forceOn==="boolean" ? forceOn : !musicOn;
+  if(want && !musicOn){
+    audioCtx = new (window.AudioContext||window.webkitAudioContext)();
+    const notes = [261.63, 329.63, 392.00, 493.88, 523.25, 392.00];
+    let i=0;
+    musicInt = setInterval(()=>{
+      const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+      o.type="sine"; o.frequency.value = notes[i++%notes.length];
+      g.gain.setValueAtTime(0.001, audioCtx.currentTime);
+      g.gain.exponentialRampToValueAtTime(0.035, audioCtx.currentTime+0.2);
+      g.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime+1.5);
+      o.connect(g); g.connect(audioCtx.destination);
+      o.start(); o.stop(audioCtx.currentTime+1.6);
+    }, 1100);
+    musicOn = true;
+  }else if(!want && musicOn){
+    clearInterval(musicInt); audioCtx?.close(); musicOn = false;
+  }
+  document.getElementById("musicBtn").textContent = musicOn ? "Music: On" : "Music: Off";
+}
+
+// 3D tilt on cards & photo frame
+document.querySelectorAll("[data-tilt]").forEach(card=>{
+  card.addEventListener("mousemove", e=>{
+    const r = card.getBoundingClientRect();
+    const x = (e.clientX - r.left)/r.width - .5;
+    const y = (e.clientY - r.top)/r.height - .5;
+    card.style.transform = `rotateY(${x*7}deg) rotateX(${-y*7}deg)`;
+    const fr = card.querySelector(".frame3d");
+    if(fr){ fr.style.setProperty("--ry", (x*14)+"deg"); fr.style.setProperty("--rx", (-y*14)+"deg"); }
+  });
+  card.addEventListener("mouseleave", ()=>{
+    card.style.transform = "";
+    const fr = card.querySelector(".frame3d");
+    if(fr){ fr.style.setProperty("--ry","0deg"); fr.style.setProperty("--rx","0deg"); }
+  });
+});
+
+// Fireworks / sparkles canvas
+const canvas = document.getElementById("fx"), ctx = canvas.getContext("2d");
+let parts = [];
+function resize(){ canvas.width = innerWidth; canvas.height = innerHeight; }
+addEventListener("resize", resize); resize();
+function burst(count=70){
+  const cx = canvas.width*(0.25+Math.random()*0.5), cy = canvas.height*(0.2+Math.random()*0.35);
+  const colors = ["#f7d98c","#ff7eb6","#b48cff","#fff"];
+  for(let i=0;i<count;i++){
+    const a = Math.random()*Math.PI*2, sp = 1.5+Math.random()*5.5;
+    parts.push({x:cx,y:cy,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,life:60+Math.random()*35,c:colors[i%colors.length],r:2+Math.random()*2.5});
+  }
+}
+(function loop(){
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  parts = parts.filter(p=>p.life>0);
+  for(const p of parts){
+    p.x+=p.vx; p.y+=p.vy; p.vy+=0.07; p.life--;
+    ctx.globalAlpha = Math.max(0,p.life/80);
+    ctx.fillStyle = p.c;
+    ctx.beginPath(); ctx.arc(p.x,p.y,p.r,0,Math.PI*2); ctx.fill();
+  }
+  requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>
