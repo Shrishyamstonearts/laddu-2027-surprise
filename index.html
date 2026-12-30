@@ -46,6 +46,11 @@ h2{font-size:clamp(26px,6.5vw,44px);line-height:1.15;margin:12px 0;color:#f5e4ff
 p{font:15px/1.8 Arial,sans-serif;color:#ebe1f7;max-width:620px;margin:12px auto}
 .muted{font-size:12px;color:#c3b2d9}
 
+.countdown{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:14px 0 6px}
+.cd-box{min-width:74px;padding:10px 12px;border-radius:16px;background:rgba(255,255,255,.06);border:1px solid rgba(247,217,140,.35)}
+.cd-num{font:700 22px/1 Arial,sans-serif;color:var(--gold)}
+.cd-lbl{font:700 10px/1.4 Arial,sans-serif;letter-spacing:1.4px;text-transform:uppercase;color:#d6c7eb;margin-top:4px}
+
 button{
   border:1px solid rgba(247,217,140,.75);
   border-radius:999px;
@@ -61,9 +66,10 @@ button{
 }
 button:hover{transform:translateY(-3px);box-shadow:0 0 24px rgba(247,217,140,.4)}
 button.ghost{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.28)}
+button.chip{padding:8px 14px;font-size:11px;margin:4px 4px 8px 0;background:rgba(255,126,182,.14);border-color:rgba(255,126,182,.55)}
 
 /* 3D Photo Stage */
-.stage{margin:20px auto 12px;max-width:520px;transform-style:preserve-3d}
+.stage{margin:20px auto 12px;max-width:520px;transform-style:preserve-3d;touch-action:pan-y}
 .frame3d{
   background:linear-gradient(180deg,#fffaf2,#f3e5d0);
   color:#341b38;
@@ -73,7 +79,7 @@ button.ghost{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.28)
   transform:rotateY(var(--ry,0deg)) rotateX(var(--rx,0deg));
   transition:transform .35s ease;
 }
-.frame3d img{width:100%;height:clamp(260px,54vw,430px);object-fit:cover;object-position:center 22%;border-radius:14px;display:block;background:#1b0f26}
+.frame3d img{width:100%;height:clamp(260px,54vw,430px);object-fit:cover;object-position:center 20%;border-radius:14px;display:block;background:#1b0f26}
 .cap-title{margin-top:12px;font:700 13px Arial,sans-serif;color:#7a2b6d;letter-spacing:.4px}
 .cap-ny{margin-top:6px;font:italic 16px/1.55 Georgia,serif;color:#2e1733}
 .dots{display:flex;justify-content:center;gap:7px;margin:14px 0;flex-wrap:wrap}
@@ -86,6 +92,8 @@ video.reel{width:100%;max-height:460px;border-radius:18px;background:#050308;bor
 @keyframes pulse{50%{transform:scale(1.1)}}
 .letter{display:none;text-align:left;background:#fff8ee;color:#3d2242;border-radius:18px;padding:24px;margin:18px auto;font:15px/1.85 Arial,sans-serif;box-shadow:0 18px 45px rgba(0,0,0,.55);border-left:5px solid var(--rose)}
 .letter.open{display:block;animation:rise .6s ease}
+.promises{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.pill{font:700 11px Arial,sans-serif;padding:6px 12px;border-radius:999px;background:rgba(122,43,109,.1);color:#5b1e54;border:1px solid rgba(122,43,109,.25)}
 
 .reply-box{margin-top:18px;text-align:left;background:rgba(255,255,255,.06);border:1px solid rgba(247,217,140,.35);border-radius:20px;padding:18px}
 textarea{width:100%;min-height:115px;border-radius:14px;border:1px solid rgba(247,217,140,.45);background:rgba(10,5,18,.75);color:#fff;padding:12px 14px;font:14px/1.6 Arial,sans-serif;resize:vertical}
@@ -113,17 +121,23 @@ textarea{width:100%;min-height:115px;border-radius:14px;border:1px solid rgba(24
       <div style="font-size:64px">💜✨</div>
       <h1>Hey, Laddu!</h1>
       <p>Oye Sonam madam… ye koi normal link nahi hai. Thodi hasi, thodi nok-jhok, aur dher saara pyaar — sab ek jagah pack kiya hai sirf tumhare liye. 😌❤️</p>
+      <div class="countdown" id="countdown">
+        <div class="cd-box"><div class="cd-num" id="cdD">00</div><div class="cd-lbl">Days</div></div>
+        <div class="cd-box"><div class="cd-num" id="cdH">00</div><div class="cd-lbl">Hours</div></div>
+        <div class="cd-box"><div class="cd-num" id="cdM">00</div><div class="cd-lbl">Mins</div></div>
+        <div class="cd-box"><div class="cd-num" id="cdS">00</div><div class="cd-lbl">Secs</div></div>
+      </div>
       <button onclick="startJourney()">BEGIN OUR 2027 STORY ✨</button>
-      <div class="muted">Best feel ke liye auto-story ~2–3 min chalegi (kabhi bhi pause/next kar sakti ho).</div>
+      <div class="muted">Best feel ke liye auto-story ~2–3 min chalegi (swipe, pause ya next kabhi bhi kar sakti ho).</div>
     </div>
   </section>
 
   <!-- 1: 10 Photos 3D Reel -->
   <section class="scene" id="s1">
     <div class="card3d" data-tilt>
-      <div class="tag">10 Memories • 10 New Year Wishes</div>
+      <div class="tag" id="reelTag">10 Memories • 1 / 10</div>
       <h2>Our 3D Memory Reel, Laddu 📸</h2>
-      <div class="stage">
+      <div class="stage" id="swipeStage">
         <div class="frame3d" id="frame3d">
           <img id="photoEl" src="photo-1.jpg" alt="Memory photo">
           <div class="cap-title" id="capTitle"></div>
@@ -165,12 +179,22 @@ textarea{width:100%;min-height:115px;border-radius:14px;border:1px solid rgba(24
         Happy New Year 2027, madam! 😂🎆<br><br>
         Sach bolun? Tum jitna tang karti ho na, kabhi-kabhi lagta hai tumhara complaint box khol loon… par jaise hi tumhari smile yaad aati hai, saara gussa hawa ho jaata hai. 😜<br><br>
         Thoda emotional bhi hoon aaj — thank you meri zindagi ko itna warm, real aur special banane ke liye. Tum sirf meri gf nahi ho, meri sukoon wali jagah ho. 2027 mein tumhare saare sapne poore hon, aur main har mod par tumhare saath khada rahoon.<br><br>
+        <div class="promises">
+          <span class="pill">✨ Kam Gussa, Zyada Dates</span>
+          <span class="pill">😂 Unlimited Nok-Jhok</span>
+          <span class="pill">💜 Always In Your Corner</span>
+        </div><br>
         <strong>Hamesha tumhara,<br>Your Person 💜</strong>
       </div>
 
       <div class="reply-box">
         <div class="tag" style="margin-bottom:8px">Apni Baat Yahan Likho (Main Dekh Sakoon)</div>
-        <p class="muted" style="margin:0 0 10px">Laddu, 2027 ke liye tumhara wish, complaint ya dil ki baat yahan likh do — neeche se mujhe bhej dena.</p>
+        <p class="muted" style="margin:0 0 10px">Laddu, 2027 ke liye tumhara wish, complaint ya dil ki baat yahan likh do — ya neeche se 1-tap mood chuno.</p>
+        <div>
+          <button type="button" class="chip" onclick="setQuickReply('Happy 2027! Tum bhi kam tang kiya karo 😂❤️')">😜 Funny Reply</button>
+          <button type="button" class="chip" onclick="setQuickReply('Rula diya na pagal! Happy New Year, thank you for everything 💜')">🥺 Emotional</button>
+          <button type="button" class="chip" onclick="setQuickReply('Happy New Year 2027 jaan, hamesha saath rahenge ❤️✨')">💖 Pure Love</button>
+        </div>
         <textarea id="replyText" placeholder="Yahan likho... (e.g., Happy New Year! Tum bhi kam tang kiya karo 😂❤️)"></textarea>
         <div style="margin-top:10px">
           <button onclick="saveReply()">SAVE REPLY</button>
@@ -201,15 +225,15 @@ textarea{width:100%;min-height:115px;border-radius:14px;border:1px solid rgba(24
 const WHATSAPP_NUMBER = "917014467721";
 
 const MEMORIES = [
-  {src:"photo-1.jpg", title:"Memory 01 • Beginning of us", ny:"2027 mein har subah tumhari ek pyaari si muskaan se shuru ho, Laddu. ☀️❤️"},
-  {src:"photo-2.jpg", title:"Memory 02 • Full filmy mood", ny:"Naye saal mein drama kam aur hamari yaadein zyada hon! 🎬😂"},
-  {src:"photo-3.jpg", title:"Memory 03 • Side by side", ny:"Duniya badalti rahe, bas tumhara haath mere haath mein rahe. 🤝💜"},
-  {src:"photo-4.jpg", title:"Memory 04 • That smile", ny:"Tumhari smile 2027 ka sabse mehenga aur best gift hai. ✨😊"},
-  {src:"photo-5.jpg", title:"Memory 05 • Cartoon energy", ny:"Bade ho jaayein ya nahi, bachpana kabhi khatam na ho! 😜🎉"},
-  {src:"photo-6.jpg", title:"Memory 06 • Celebration vibes", ny:"Har chhote din ko bhi festival banake manayenge is saal. 🎂🥂"},
-  {src:"photo-7.jpg", title:"Memory 07 • Quiet comfort", ny:"Shोर mein bhi tum meri sabse shaant aur pyaari aadat ho. 🌙💗"},
-  {src:"photo-8.jpg", title:"Memory 08 • Nok-jhok queen", ny:"2027 mein bhi tum jeetogi, bas mujhe thoda chance de dena. 😂👑"},
-  {src:"photo-9.jpg", title:"Memory 09 • Golden chapter", ny:"Tumhari aankhon ki chamak kabhi kam na ho, meri jaan. 🌟💛"},
+  {src:"photo-1.jpg", title:"Memory 01 • Cake & masti", ny:"2027 mein har subah tumhari ek pyaari si muskaan se shuru ho, Laddu. ☀️❤️"},
+  {src:"photo-2.jpg", title:"Memory 02 • Cream wali shararat", ny:"Naye saal mein drama kam aur hamari yaadein zyada hon! 🎬😂"},
+  {src:"photo-3.jpg", title:"Memory 03 • Birthday vibes", ny:"Duniya badalti rahe, bas tumhara haath mere haath mein rahe. 🤝💜"},
+  {src:"photo-4.jpg", title:"Memory 04 • Squad & smiles", ny:"Tumhari smile 2027 ka sabse mehenga aur best gift hai. ✨😊"},
+  {src:"photo-5.jpg", title:"Memory 05 • Filter mood", ny:"Bade ho jaayein ya nahi, bachpana kabhi khatam na ho! 😜🎉"},
+  {src:"photo-6.jpg", title:"Memory 06 • Filmy edit", ny:"Har chhote din ko bhi festival banake manayenge is saal. 🎂🥂"},
+  {src:"photo-7.jpg", title:"Memory 07 • Sunglasses swag", ny:"Shor mein bhi tum meri sabse shaant aur pyaari aadat ho. 🌙💗"},
+  {src:"photo-8.jpg", title:"Memory 08 • Saree collage", ny:"2027 mein bhi tum jeetogi, bas mujhe thoda chance de dena. 😂👑"},
+  {src:"photo-9.jpg", title:"Memory 09 • Grace & mehendi", ny:"Tumhari aankhon ki chamak kabhi kam na ho, meri jaan. 🌟💛"},
   {src:"photo-10.jpg", title:"Memory 10 • Still my favourite", ny:"Saal badla hai, pyaar aur gehra hua hai — Happy 2027, Laddu! ❤️🎆"}
 ];
 
@@ -233,6 +257,7 @@ function renderPhoto(){
   const img = document.getElementById("photoEl");
   img.src = m.src;
   img.alt = m.title;
+  document.getElementById("reelTag").textContent = `10 Memories • ${photoIdx+1} / ${MEMORIES.length}`;
   document.getElementById("capTitle").textContent = m.title;
   document.getElementById("capNy").textContent = "“" + m.ny + "”";
   document.querySelectorAll(".dot").forEach((d,i)=>d.classList.toggle("active", i===photoIdx));
@@ -247,6 +272,38 @@ MEMORIES.forEach((_,i)=>{
   b.onclick = ()=>{ photoIdx=i; renderPhoto(); };
   dotsBox.appendChild(b);
 });
+
+// Touch swipe for 10 photos
+const swipeStage = document.getElementById("swipeStage");
+let touchX = 0;
+swipeStage?.addEventListener("touchstart", e => { touchX = e.touches[0].clientX; }, {passive:true});
+swipeStage?.addEventListener("touchend", e => {
+  const dx = e.changedTouches[0].clientX - touchX;
+  if(Math.abs(dx) > 45) (dx < 0 ? nextPhoto() : prevPhoto());
+}, {passive:true});
+
+// Keyboard navigation
+addEventListener("keydown", e => {
+  if(document.activeElement === replyEl) return;
+  if(e.key === "ArrowRight") sceneIdx === 1 ? nextPhoto() : nextScene();
+  if(e.key === "ArrowLeft") sceneIdx === 1 ? prevPhoto() : prevScene();
+});
+
+// Live 2027 countdown
+const target2027 = new Date("2027-01-01T00:00:00").getTime();
+function updateCountdown(){
+  const diff = Math.max(0, target2027 - Date.now());
+  const d = Math.floor(diff / 86400000);
+  const h = Math.floor((diff % 86400000) / 3600000);
+  const m = Math.floor((diff % 3600000) / 60000);
+  const s = Math.floor((diff % 60000) / 1000);
+  document.getElementById("cdD").textContent = String(d).padStart(2,"0");
+  document.getElementById("cdH").textContent = String(h).padStart(2,"0");
+  document.getElementById("cdM").textContent = String(m).padStart(2,"0");
+  document.getElementById("cdS").textContent = String(s).padStart(2,"0");
+}
+updateCountdown();
+setInterval(updateCountdown, 1000);
 
 function startJourney(){ burst(90); toggleMusic(true); go(1); }
 function openLetter(){ document.getElementById("letter").classList.add("open"); burst(55); }
@@ -264,7 +321,6 @@ setInterval(()=>{
   document.getElementById("clock").textContent = mm+":"+ss;
 },1000);
 
-// ~2.5-3 min pacing across photos + scenes
 photoTimer = setInterval(()=>{
   if(!autoPlay) return;
   if(sceneIdx === 1){
@@ -284,6 +340,10 @@ const replyEl = document.getElementById("replyText");
 const statusEl = document.getElementById("replyStatus");
 replyEl.value = localStorage.getItem("laddu_2027_reply") || "";
 
+function setQuickReply(text){
+  replyEl.value = text;
+  saveReply();
+}
 function saveReply(){
   localStorage.setItem("laddu_2027_reply", replyEl.value.trim());
   statusEl.textContent = "Saved in browser! Ab Copy, Download ya WhatsApp se bhej do.";
@@ -313,7 +373,7 @@ function sendWhatsApp(){
   window.open(url, "_blank");
 }
 
-// Soft ambient synth music (no external MP3 needed)
+// Soft ambient synth music
 let audioCtx=null, musicOn=false, musicInt=null;
 function toggleMusic(forceOn){
   const want = typeof forceOn==="boolean" ? forceOn : !musicOn;
@@ -344,40 +404,4 @@ document.querySelectorAll("[data-tilt]").forEach(card=>{
     const x = (e.clientX - r.left)/r.width - .5;
     const y = (e.clientY - r.top)/r.height - .5;
     card.style.transform = `rotateY(${x*7}deg) rotateX(${-y*7}deg)`;
-    const fr = card.querySelector(".frame3d");
-    if(fr){ fr.style.setProperty("--ry", (x*14)+"deg"); fr.style.setProperty("--rx", (-y*14)+"deg"); }
-  });
-  card.addEventListener("mouseleave", ()=>{
-    card.style.transform = "";
-    const fr = card.querySelector(".frame3d");
-    if(fr){ fr.style.setProperty("--ry","0deg"); fr.style.setProperty("--rx","0deg"); }
-  });
-});
-
-// Fireworks / sparkles canvas
-const canvas = document.getElementById("fx"), ctx = canvas.getContext("2d");
-let parts = [];
-function resize(){ canvas.width = innerWidth; canvas.height = innerHeight; }
-addEventListener("resize", resize); resize();
-function burst(count=70){
-  const cx = canvas.width*(0.25+Math.random()*0.5), cy = canvas.height*(0.2+Math.random()*0.35);
-  const colors = ["#f7d98c","#ff7eb6","#b48cff","#fff"];
-  for(let i=0;i<count;i++){
-    const a = Math.random()*Math.PI*2, sp = 1.5+Math.random()*5.5;
-    parts.push({x:cx,y:cy,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,life:60+Math.random()*35,c:colors[i%colors.length],r:2+Math.random()*2.5});
-  }
-}
-(function loop(){
-  ctx.clearRect(0,0,canvas.width,canvas.height);
-  parts = parts.filter(p=>p.life>0);
-  for(const p of parts){
-    p.x+=p.vx; p.y+=p.vy; p.vy+=0.07; p.life--;
-    ctx.globalAlpha = Math.max(0,p.life/80);
-    ctx.fillStyle = p.c;
-    ctx.beginPath(); ctx.arc(p.x,p.y,p.r,0,Math.PI*2); ctx.fill();
-  }
-  requestAnimationFrame(loop);
-})();
-</script>
-</body>
-</html>
+    const fr = ca
