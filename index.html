@@ -3,29 +3,38 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#12071e">
+<meta name="theme-color" content="#14071f">
 <title>For My Laddu — 2027 ✨</title>
 <style>
 :root{
-  --gold:#f7d98c;
+  --gold:#f8dc93;
   --rose:#ff7eb6;
-  --violet:#b48cff;
-  --bg1:#160824;
-  --bg2:#090510;
-  --ink:#f7f1ff;
+  --violet:#b892ff;
+  --bg1:#190829;
+  --bg2:#090410;
+  --ink:#f9f3ff;
 }
 *{box-sizing:border-box}
-html,body{margin:0;min-height:100%;background:radial-gradient(circle at 18% 12%,#4a1d63 0,transparent 42%),radial-gradient(circle at 85% 82%,#32114b 0,transparent 45%),linear-gradient(160deg,var(--bg1),var(--bg2));color:var(--ink);font-family:Georgia,"Times New Roman",serif;overflow-x:hidden}
+html,body{margin:0;min-height:100%;background:radial-gradient(circle at 18% 12%,#561f73 0,transparent 44%),radial-gradient(circle at 84% 80%,#3c1154 0,transparent 48%),linear-gradient(160deg,var(--bg1),var(--bg2));color:var(--ink);font-family:Georgia,"Times New Roman",serif;overflow-x:hidden}
 body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.22;background-image:radial-gradient(#fff 1px,transparent 1px);background-size:28px 28px;z-index:0}
 #fx{position:fixed;inset:0;pointer-events:none;z-index:1}
-#bar{position:fixed;top:0;left:0;height:4px;width:20%;z-index:20;background:linear-gradient(90deg,var(--violet),var(--gold),var(--rose));transition:width .45s ease;box-shadow:0 0 16px #f7d98c88}
+#bar{position:fixed;top:0;left:0;height:4px;width:16.6%;z-index:20;background:linear-gradient(90deg,var(--violet),var(--gold),var(--rose));transition:width .45s ease;box-shadow:0 0 16px #f7d98c88}
 
-.topbar{position:fixed;top:12px;left:50%;transform:translateX(-50%);z-index:15;display:flex;gap:6px;align-items:center;padding:6px 10px;border-radius:999px;background:rgba(20,10,34,.82);backdrop-filter:blur(10px);border:1px solid rgba(247,217,140,.35);font:600 12px Arial,sans-serif;white-space:nowrap}
+.float-layer{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:2}
+.heart{position:absolute;bottom:-40px;font-size:18px;opacity:0;animation:floatUp linear infinite}
+@keyframes floatUp{
+  0%{transform:translateY(0) scale(.85);opacity:0}
+  15%{opacity:.75}
+  85%{opacity:.55}
+  100%{transform:translateY(-112vh) scale(1.25);opacity:0}
+}
+
+.topbar{position:fixed;top:12px;left:50%;transform:translateX(-50%);z-index:15;display:flex;gap:6px;align-items:center;padding:6px 10px;border-radius:999px;background:rgba(20,10,34,.85);backdrop-filter:blur(10px);border:1px solid rgba(247,217,140,.35);font:600 12px Arial,sans-serif;white-space:nowrap}
 .topbar button{margin:0;padding:6px 10px;font-size:11px;letter-spacing:.4px}
 .timer{color:var(--gold);padding:0 4px;font-variant-numeric:tabular-nums}
 
-main{position:relative;z-index:5;min-height:100svh;display:grid;place-items:center;padding:74px 14px 56px;perspective:1200px}
-.scene{display:none;width:min(820px,100%);animation:rise .55s cubic-bezier(.2,.85,.25,1)}
+main{position:relative;z-index:5;min-height:100svh;display:grid;place-items:center;padding:74px 14px 56px}
+.scene{display:none;width:min(840px,100%);animation:rise .55s cubic-bezier(.2,.85,.25,1)}
 .scene.active{display:block}
 @keyframes rise{from{opacity:0;transform:translateY(20px) scale(.98)}to{opacity:1;transform:none}}
 
@@ -33,48 +42,46 @@ main{position:relative;z-index:5;min-height:100svh;display:grid;place-items:cent
   position:relative;
   padding:clamp(22px,5vw,44px);
   border-radius:28px;
-  background:linear-gradient(155deg,rgba(45,20,72,.9),rgba(17,9,30,.94));
-  border:1px solid rgba(247,217,140,.38);
-  box-shadow:0 28px 80px rgba(0,0,0,.65),inset 0 0 32px rgba(180,140,255,.12);
+  background:linear-gradient(155deg,rgba(48,20,76,.92),rgba(17,9,30,.95));
+  border:1px solid rgba(247,217,140,.4);
+  box-shadow:0 28px 80px rgba(0,0,0,.68),inset 0 0 36px rgba(180,140,255,.14);
   text-align:center;
 }
 .tag{font:700 11px Arial,sans-serif;letter-spacing:3px;text-transform:uppercase;color:var(--gold)}
-h1{font-size:clamp(34px,9vw,70px);line-height:1.05;margin:14px 0;color:var(--gold);text-shadow:0 0 28px rgba(247,217,140,.4)}
-h2{font-size:clamp(26px,6.5vw,44px);line-height:1.15;margin:12px 0;color:#f5e4ff}
-p{font:15px/1.8 Arial,sans-serif;color:#ebe1f7;max-width:620px;margin:12px auto}
-.muted{font-size:12px;color:#c3b2d9}
+h1{font-size:clamp(34px,9vw,70px);line-height:1.05;margin:14px 0;color:var(--gold);text-shadow:0 0 28px rgba(247,217,140,.42)}
+h2{font-size:clamp(26px,6.5vw,44px);line-height:1.15;margin:12px 0;color:#f7e8ff}
+p{font:15px/1.8 Arial,sans-serif;color:#ede3fa;max-width:640px;margin:12px auto}
+.muted{font-size:12px;color:#c7b6de}
 
 .countdown{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:14px 0 10px}
 .cd-box{min-width:72px;padding:10px 12px;border-radius:16px;background:rgba(255,255,255,.06);border:1px solid rgba(247,217,140,.35)}
 .cd-num{font:700 22px/1 Arial,sans-serif;color:var(--gold)}
 .cd-lbl{font:700 10px/1.4 Arial,sans-serif;letter-spacing:1.4px;text-transform:uppercase;color:#d6c7eb;margin-top:4px}
 
-button{
-  border:1px solid rgba(247,217,140,.75);
-  border-radius:999px;
-  padding:13px 22px;
-  margin:8px 5px;
-  background:linear-gradient(120deg,#5b2478,#29103f);
-  color:#fff;
-  font:700 12px/1 Arial,sans-serif;
-  letter-spacing:1px;
-  cursor:pointer;
-  box-shadow:0 10px 26px rgba(0,0,0,.45);
-  transition:.2s transform,.2s box-shadow;
+.lock-row{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:14px 0 6px}
+.lock-input{padding:12px 16px;border-radius:999px;border:1px solid rgba(247,217,140,.55);background:rgba(10,5,18,.8);color:#fff;font:14px Arial,sans-serif;width:min(260px,100%);text-align:center}
+
+button,.btn-link{
+  display:inline-block;text-decoration:none;
+  border:1px solid rgba(247,217,140,.75);border-radius:999px;
+  padding:13px 22px;margin:8px 5px;
+  background:linear-gradient(120deg,#622682,#2a1040);color:#fff;
+  font:700 12px/1 Arial,sans-serif;letter-spacing:1px;cursor:pointer;
+  box-shadow:0 10px 26px rgba(0,0,0,.45);transition:.2s transform,.2s box-shadow;
 }
-button:hover{transform:translateY(-2px);box-shadow:0 0 22px rgba(247,217,140,.38)}
+button:hover,.btn-link:hover{transform:translateY(-2px);box-shadow:0 0 22px rgba(247,217,140,.38)}
 button.ghost{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.28)}
 button.chip{padding:8px 14px;font-size:11px;margin:4px 4px 8px 0;background:rgba(255,126,182,.16);border-color:rgba(255,126,182,.55)}
 
 .stage{margin:20px auto 12px;max-width:520px;touch-action:pan-y}
 .frame3d{
-  background:linear-gradient(180deg,#fffaf2,#f3e5d0);
-  color:#341b38;
-  padding:14px 14px 18px;
-  border-radius:20px;
-  box-shadow:0 24px 55px rgba(0,0,0,.6),0 0 0 1px rgba(247,217,140,.5);
+  background:linear-gradient(180deg,#fffaf2,#f3e5d0);color:#341b38;
+  padding:14px 14px 18px;border-radius:20px;overflow:hidden;
+  box-shadow:0 24px 55px rgba(0,0,0,.62),0 0 0 1px rgba(247,217,140,.5);
 }
-.frame3d img{width:100%;height:clamp(260px,54vw,430px);object-fit:cover;object-position:center 20%;border-radius:14px;display:block;background:#1b0f26}
+.photo-wrap{overflow:hidden;border-radius:14px;background:#1b0f26}
+.photo-wrap img{width:100%;height:clamp(260px,54vw,430px);object-fit:cover;object-position:center 20%;display:block;animation:kenBurns 9s ease-in-out infinite alternate}
+@keyframes kenBurns{from{transform:scale(1)}to{transform:scale(1.08)}}
 .cap-title{margin-top:12px;font:700 13px Arial,sans-serif;color:#7a2b6d;letter-spacing:.4px}
 .cap-ny{margin-top:6px;font:italic 16px/1.55 Georgia,serif;color:#2e1733}
 .dots{display:flex;justify-content:center;gap:7px;margin:14px 0;flex-wrap:wrap}
@@ -83,9 +90,21 @@ button.chip{padding:8px 14px;font-size:11px;margin:4px 4px 8px 0;background:rgba
 
 video.reel{width:100%;max-height:460px;border-radius:18px;background:#050308;border:1px solid rgba(247,217,140,.45);margin-top:12px}
 
+.coupons{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:18px 0}
+.coupon{
+  padding:18px 14px;border-radius:18px;cursor:pointer;
+  background:linear-gradient(145deg,rgba(255,126,182,.18),rgba(247,217,140,.12));
+  border:1px dashed rgba(247,217,140,.75);transition:.25s transform,.25s background;
+}
+.coupon:hover{transform:translateY(-4px)}
+.coupon.open{background:linear-gradient(145deg,#fff6e5,#f8e1ff);color:#35193d;border-style:solid}
+.coupon-title{font:700 12px Arial,sans-serif;letter-spacing:1px;text-transform:uppercase;color:var(--gold)}
+.coupon.open .coupon-title{color:#7a2b6d}
+.coupon-val{margin-top:8px;font:600 14px/1.45 Arial,sans-serif}
+
 .env{font-size:94px;display:inline-block;cursor:pointer;filter:drop-shadow(0 0 22px rgba(255,126,182,.55));animation:pulse 2s infinite}
 @keyframes pulse{50%{transform:scale(1.1)}}
-.letter{display:none;text-align:left;background:#fff8ee;color:#3d2242;border-radius:18px;padding:24px;margin:18px auto;font:15px/1.85 Arial,sans-serif;box-shadow:0 18px 45px rgba(0,0,0,.55);border-left:5px solid var(--rose)}
+.letter{display:none;text-align:left;background:#fff8ee;color:#3d2242;border-radius:18px;padding:24px;margin:18px auto;font:15px/1.85 Arial,sans-serif;box-shadow:0 18px 45px rgba(0,0,0,.55);border-left:5px solid var(--rose);white-space:pre-line}
 .letter.open{display:block;animation:rise .5s ease}
 .promises{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
 .pill{font:700 11px Arial,sans-serif;padding:6px 12px;border-radius:999px;background:rgba(122,43,109,.1);color:#5b1e54;border:1px solid rgba(122,43,109,.25)}
@@ -97,23 +116,32 @@ textarea{width:100%;min-height:115px;border-radius:14px;border:1px solid rgba(24
 </head>
 <body>
 <div id="bar"></div>
+<div class="float-layer" id="floatLayer"></div>
 <canvas id="fx"></canvas>
+
+<audio id="hindiAudio" src="arijit-song.mp3" preload="auto" loop></audio>
 
 <div class="topbar">
   <button type="button" class="ghost" id="prevBtn">←</button>
   <span class="timer" id="clock">00:00</span>
   <button type="button" class="ghost" id="autoBtn">Pause</button>
-  <button type="button" class="ghost" id="musicBtn">Music: Off</button>
+  <button type="button" class="ghost" id="musicBtn">Song: Off</button>
   <button type="button" class="ghost" id="nextBtn">→</button>
 </div>
 
 <main>
   <section class="scene active" id="s0">
     <div class="card3d">
-      <div class="tag">2027 • Made With Heart</div>
-      <div style="font-size:64px">💜✨</div>
+      <div class="tag">2027 • Secret Gate For Laddu</div>
+      <div style="font-size:64px">🔐💜</div>
       <h1>Hey, Laddu!</h1>
-      <p>Oye Sonam madam… ye koi normal link nahi hai. Thodi hasi, thodi nok-jhok, aur dher saara pyaar — sab ek jagah pack kiya hai sirf tumhare liye. 😌❤️</p>
+      <p>Oye Sonam madam… ye surprise unlock karne ke liye chhota sa password daalo. Hint: <strong>Mera pyaara sa nickname</strong> (5 letters). 😌</p>
+      <div class="lock-row">
+        <input class="lock-input" id="passInput" type="text" placeholder="Type laddu...">
+        <button type="button" id="unlockBtn">UNLOCK ✨</button>
+        <button type="button" class="ghost" id="skipLockBtn">SKIP</button>
+      </div>
+      <div class="status" id="lockStatus"></div>
       <div class="countdown">
         <div class="cd-box"><div class="cd-num" id="cdD">00</div><div class="cd-lbl">Days</div></div>
         <div class="cd-box"><div class="cd-num" id="cdH">00</div><div class="cd-lbl">Hours</div></div>
@@ -121,7 +149,7 @@ textarea{width:100%;min-height:115px;border-radius:14px;border:1px solid rgba(24
         <div class="cd-box"><div class="cd-num" id="cdS">00</div><div class="cd-lbl">Secs</div></div>
       </div>
       <button type="button" id="startBtn">BEGIN OUR 2027 STORY ✨</button>
-      <div class="muted">Best feel ke liye auto-story ~2–3 min chalegi (swipe, pause ya next kabhi bhi kar sakti ho).</div>
+      <div class="muted">Song file: <code>arijit-song.mp3</code> (GitHub repo root mein).</div>
     </div>
   </section>
 
@@ -131,7 +159,7 @@ textarea{width:100%;min-height:115px;border-radius:14px;border:1px solid rgba(24
       <h2>Our 3D Memory Reel, Laddu 📸</h2>
       <div class="stage" id="swipeStage">
         <div class="frame3d">
-          <img id="photoEl" src="photo-1.jpg" alt="Memory photo">
+          <div class="photo-wrap"><img id="photoEl" src="photo-1.jpg" alt="Memory photo"></div>
           <div class="cap-title" id="capTitle"></div>
           <div class="cap-ny" id="capNy"></div>
         </div>
@@ -154,32 +182,36 @@ textarea{width:100%;min-height:115px;border-radius:14px;border:1px solid rgba(24
         <source src="our-video.mp4" type="video/mp4">
       </video>
       <div class="muted" id="vidNote" style="margin-top:8px"></div>
-      <button type="button" id="toLetterBtn">OPEN SECRET LETTER 💌</button>
+      <button type="button" id="toCouponBtn">2027 LOVE COUPONS 🎟️</button>
     </div>
   </section>
 
   <section class="scene" id="s3">
     <div class="card3d">
+      <div class="tag">Redeem Anytime In 2027</div>
+      <h2>Tap Your 4 Love Coupons 🎟️</h2>
+      <p>Har coupon par tap karke dekho — 2027 mein tumhari VIP perks unlock hongi.</p>
+      <div class="coupons" id="couponsBox"></div>
+      <button type="button" id="toLetterBtn">OPEN SECRET LETTER 💌</button>
+    </div>
+  </section>
+
+  <section class="scene" id="s4">
+    <div class="card3d">
       <div class="tag">Confidential • Only For Sonam</div>
       <h2>Tap The Envelope 💌</h2>
       <div class="env" role="button" tabindex="0" id="envBtn">💌</div>
 
-      <div class="letter" id="letter">
-        <strong>Dear Laddu (Sonam) ❤️</strong><br><br>
-        Happy New Year 2027, madam! 😂🎆<br><br>
-        Sach bolun? Tum jitna tang karti ho na, kabhi-kabhi lagta hai tumhara complaint box khol loon… par jaise hi tumhari smile yaad aati hai, saara gussa hawa ho jaata hai. 😜<br><br>
-        Thoda emotional bhi hoon aaj — thank you meri zindagi ko itna warm, real aur special banane ke liye. Tum sirf meri gf nahi ho, meri sukoon wali jagah ho. 2027 mein tumhare saare sapne poore hon, aur main har mod par tumhare saath khada rahoon.<br><br>
-        <div class="promises">
-          <span class="pill">✨ Kam Gussa, Zyada Dates</span>
-          <span class="pill">😂 Unlimited Nok-Jhok</span>
-          <span class="pill">💜 Always In Your Corner</span>
-        </div><br>
-        <strong>Hamesha tumhara,<br>Your Person 💜</strong>
+      <div class="letter" id="letter"></div>
+      <div class="promises" id="promiseRow" style="display:none;justify-content:center">
+        <span class="pill">✨ Kam Gussa, Zyada Dates</span>
+        <span class="pill">😂 Unlimited Nok-Jhok</span>
+        <span class="pill">💜 Always In Your Corner</span>
       </div>
 
       <div class="reply-box">
         <div class="tag" style="margin-bottom:8px">Apni Baat Yahan Likho (Main Dekh Sakoon)</div>
-        <p class="muted" style="margin:0 0 10px">Laddu, 2027 ke liye tumhara wish, complaint ya dil ki baat yahan likh do — ya neeche se 1-tap mood chuno.</p>
+        <p class="muted" style="margin:0 0 10px">Laddu, 2027 ke liye tumhara wish, complaint ya dil ki baat yahan likh do — ya 1-tap mood chuno.</p>
         <div>
           <button type="button" class="chip" data-quick="Happy 2027! Tum bhi kam tang kiya karo 😂❤️">😜 Funny Reply</button>
           <button type="button" class="chip" data-quick="Rula diya na pagal! Happy New Year, thank you for everything 💜">🥺 Emotional</button>
@@ -199,13 +231,16 @@ textarea{width:100%;min-height:115px;border-radius:14px;border:1px solid rgba(24
     </div>
   </section>
 
-  <section class="scene" id="s4">
+  <section class="scene" id="s5">
     <div class="card3d">
       <div class="tag">Forever & Always</div>
       <h1>Happy New Year<br>2027, Laddu!</h1>
       <p>Laugh harder, dream bigger, keep annoying me — and never stop shining. 💖💜💛</p>
-      <button type="button" id="moreFxBtn">MORE FIREWORKS 🎆</button>
-      <button type="button" class="ghost" id="replayBtn">REPLAY ↻</button>
+      <div>
+        <button type="button" id="moreFxBtn">MORE FIREWORKS 🎆</button>
+        <a class="btn-link" href="https://open.spotify.com/search/Arijit%20Singh%20romantic" target="_blank" rel="noopener">ARIJIT ROMANTIC QUEUE 🎧</a>
+        <button type="button" class="ghost" id="replayBtn">REPLAY ↻</button>
+      </div>
     </div>
   </section>
 </main>
@@ -225,9 +260,26 @@ textarea{width:100%;min-height:115px;border-radius:14px;border:1px solid rgba(24
     {src:"photo-9.jpg", title:"Memory 09 • Grace & mehendi", ny:"Tumhari aankhon ki chamak kabhi kam na ho, meri jaan. 🌟💛"},
     {src:"photo-10.jpg", title:"Memory 10 • Still my favourite", ny:"Saal badla hai, pyaar aur gehra hua hai — Happy 2027, Laddu! ❤️🎆"}
   ];
+  const COUPONS = [
+    {t:"Coupon 01", v:"1 Free Ice-Cream / Momos Date 🍨"},
+    {t:"Coupon 02", v:"'Tum Sahi, Main Galat' Immunity Pass 👑"},
+    {t:"Coupon 03", v:"Unlimited Tight Hugs Voucher 🤗"},
+    {t:"Coupon 04", v:"Long Drive / Late Night Call Pass 🌙"}
+  ];
+  const LETTER_TEXT =
+`Dear Laddu (Sonam) ❤️
 
-  let sceneIdx = 0, photoIdx = 0, autoPlay = true, elapsed = 0;
-  const totalScenes = 5;
+Happy New Year 2027, madam! 😂🎆
+
+Sach bolun? Tum jitna tang karti ho na, kabhi-kabhi lagta hai tumhara complaint box khol loon… par jaise hi tumhari smile yaad aati hai, saara gussa hawa ho jaata hai. 😜
+
+Thoda emotional bhi hoon aaj — thank you meri zindagi ko itna warm, real aur special banane ke liye. Tum sirf meri gf nahi ho, meri sukoon wali jagah ho. 2027 mein tumhare saare sapne poore hon, aur main har mod par tumhare saath khada rahoon.
+
+Hamesha tumhara,
+Your Person 💜`;
+
+  let sceneIdx = 0, photoIdx = 0, autoPlay = true, elapsed = 0, letterTyped = false;
+  const totalScenes = 6;
 
   function go(n){
     document.getElementById("s"+sceneIdx).classList.remove("active");
@@ -235,16 +287,17 @@ textarea{width:100%;min-height:115px;border-radius:14px;border:1px solid rgba(24
     document.getElementById("s"+sceneIdx).classList.add("active");
     document.getElementById("bar").style.width = ((sceneIdx+1)/totalScenes*100) + "%";
     if(sceneIdx === 1) renderPhoto();
-    if(sceneIdx === 4) burst(110);
+    if(sceneIdx === 5) burst(120);
     window.scrollTo(0, 0);
   }
 
   function renderPhoto(){
     const m = MEMORIES[photoIdx];
     const img = document.getElementById("photoEl");
+    img.style.animation = "none";
     img.src = m.src;
     img.alt = m.title;
-    img.onerror = ()=>{ img.alt = m.src + " (check file name)"; };
+    requestAnimationFrame(()=>{ img.style.animation = "kenBurns 9s ease-in-out infinite alternate"; });
     document.getElementById("reelTag").textContent = `10 Memories • ${photoIdx+1} / ${MEMORIES.length}`;
     document.getElementById("capTitle").textContent = m.title;
     document.getElementById("capNy").textContent = "“" + m.ny + "”";
@@ -263,159 +316,65 @@ textarea{width:100%;min-height:115px;border-radius:14px;border:1px solid rgba(24
     dotsBox.appendChild(b);
   });
 
+  const couponsBox = document.getElementById("couponsBox");
+  COUPONS.forEach(c=>{
+    const card = document.createElement("div");
+    card.className = "coupon";
+    card.innerHTML = `<div class="coupon-title">${c.t}</div><div class="coupon-val">Tap to Reveal ✨</div>`;
+    card.addEventListener("click", ()=>{
+      card.classList.add("open");
+      card.querySelector(".coupon-val").textContent = c.v;
+      burst(35);
+    });
+    couponsBox.appendChild(card);
+  });
+
+  function checkPass(){
+    const val = document.getElementById("passInput").value.trim().toLowerCase();
+    const st = document.getElementById("lockStatus");
+    if(val === "laddu" || val === "sonam"){
+      st.textContent = "Unlocked! Welcome meri Laddu 💜";
+      burst(95);
+      toggleMusic(true);
+      setTimeout(()=>go(1), 450);
+    } else {
+      st.textContent = "Arre nahi! Hint: laddu (ya SKIP dabao).";
+    }
+  }
+  document.getElementById("unlockBtn").addEventListener("click", checkPass);
+  document.getElementById("skipLockBtn").addEventListener("click", ()=>{ toggleMusic(true); go(1); });
+  document.getElementById("startBtn").addEventListener("click", ()=>{ burst(90); toggleMusic(true); go(1); });
+
   document.getElementById("prevBtn").addEventListener("click", ()=>go(sceneIdx-1));
   document.getElementById("nextBtn").addEventListener("click", ()=>go(sceneIdx+1));
-  document.getElementById("startBtn").addEventListener("click", ()=>{ burst(90); toggleMusic(true); go(1); });
   document.getElementById("prevPhotoBtn").addEventListener("click", prevPhoto);
   document.getElementById("nextPhotoBtn").addEventListener("click", nextPhoto);
   document.getElementById("toVideoBtn").addEventListener("click", ()=>go(2));
-  document.getElementById("toLetterBtn").addEventListener("click", ()=>go(3));
-  document.getElementById("toFinaleBtn").addEventListener("click", ()=>go(4));
+  document.getElementById("toCouponBtn").addEventListener("click", ()=>go(3));
+  document.getElementById("toLetterBtn").addEventListener("click", ()=>go(4));
+  document.getElementById("toFinaleBtn").addEventListener("click", ()=>go(5));
   document.getElementById("replayBtn").addEventListener("click", ()=>go(0));
   document.getElementById("moreFxBtn").addEventListener("click", ()=>burst(140));
-  document.getElementById("envBtn").addEventListener("click", ()=>{ document.getElementById("letter").classList.add("open"); burst(55); });
+
+  document.getElementById("envBtn").addEventListener("click", ()=>{
+    const box = document.getElementById("letter");
+    box.classList.add("open");
+    burst(60);
+    if(letterTyped) return;
+    letterTyped = true;
+    box.textContent = "";
+    let i = 0;
+    const iv = setInterval(()=>{
+      box.textContent += LETTER_TEXT[i++];
+      if(i >= LETTER_TEXT.length){
+        clearInterval(iv);
+        document.getElementById("promiseRow").style.display = "flex";
+      }
+    }, 16);
+  });
 
   const swipeStage = document.getElementById("swipeStage");
   let touchX = 0;
   swipeStage.addEventListener("touchstart", e=>{ touchX = e.touches[0].clientX; }, {passive:true});
   swipeStage.addEventListener("touchend", e=>{
-    const dx = e.changedTouches[0].clientX - touchX;
-    if(Math.abs(dx) > 45) (dx < 0 ? nextPhoto() : prevPhoto());
-  }, {passive:true});
-
-  const target2027 = new Date("2027-01-01T00:00:00").getTime();
-  function updateCountdown(){
-    const diff = Math.max(0, target2027 - Date.now());
-    document.getElementById("cdD").textContent = String(Math.floor(diff/86400000)).padStart(2,"0");
-    document.getElementById("cdH").textContent = String(Math.floor((diff%86400000)/3600000)).padStart(2,"0");
-    document.getElementById("cdM").textContent = String(Math.floor((diff%3600000)/60000)).padStart(2,"0");
-    document.getElementById("cdS").textContent = String(Math.floor((diff%60000)/1000)).padStart(2,"0");
-  }
-  updateCountdown();
-  setInterval(updateCountdown, 1000);
-
-  document.getElementById("autoBtn").addEventListener("click", ()=>{
-    autoPlay = !autoPlay;
-    document.getElementById("autoBtn").textContent = autoPlay ? "Pause" : "Auto";
-  });
-
-  setInterval(()=>{
-    if(!autoPlay) return;
-    elapsed++;
-    const mm = String(Math.floor(elapsed/60)).padStart(2,"0");
-    const ss = String(elapsed%60).padStart(2,"0");
-    document.getElementById("clock").textContent = mm+":"+ss;
-  }, 1000);
-
-  setInterval(()=>{
-    if(!autoPlay) return;
-    if(sceneIdx === 1){
-      if(photoIdx < MEMORIES.length - 1) nextPhoto();
-      else go(2);
-    }
-  }, 11500);
-
-  const replyEl = document.getElementById("replyText");
-  const statusEl = document.getElementById("replyStatus");
-  try { replyEl.value = localStorage.getItem("laddu_2027_reply") || ""; } catch(_){}
-
-  function saveReply(){
-    try { localStorage.setItem("laddu_2027_reply", replyEl.value.trim()); } catch(_){}
-    statusEl.textContent = "Saved! Ab Copy, Download ya WhatsApp se bhej do.";
-  }
-
-  document.querySelectorAll("[data-quick]").forEach(btn=>{
-    btn.addEventListener("click", ()=>{ replyEl.value = btn.dataset.quick; saveReply(); });
-  });
-  document.getElementById("saveReplyBtn").addEventListener("click", saveReply);
-  document.getElementById("copyReplyBtn").addEventListener("click", ()=>{
-    const txt = replyEl.value.trim();
-    if(!txt){ statusEl.textContent = "Pehle kuch likh lo Laddu!"; return; }
-    navigator.clipboard?.writeText(txt);
-    saveReply();
-    statusEl.textContent = "Copied!";
-  });
-  document.getElementById("dlReplyBtn").addEventListener("click", ()=>{
-    const txt = replyEl.value.trim() || "(Empty)";
-    const a = document.createElement("a");
-    a.href = URL.createObjectURL(new Blob(["Laddu 2027 Reply:\n\n"+txt],{type:"text/plain"}));
-    a.download = "laddu-2027-reply.txt";
-    a.click();
-    statusEl.textContent = "Downloaded laddu-2027-reply.txt";
-  });
-  document.getElementById("waBtn").addEventListener("click", ()=>{
-    const txt = replyEl.value.trim();
-    if(!txt){ statusEl.textContent = "Pehle apna message likh lo!"; return; }
-    saveReply();
-    const msg = encodeURIComponent("Happy New Year 2027 ❤️ Meri baat: " + txt);
-    window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${msg}`, "_blank");
-  });
-
-  document.getElementById("reelVideo").addEventListener("error", ()=>{
-    document.getElementById("vidNote").textContent = "Tip: Agar video nahi chali to GitHub root mein our-video.mp4 (<25MB) check karo.";
-  });
-
-  let audioCtx=null, musicOn=false, musicInt=null;
-  function toggleMusic(forceOn){
-    const want = typeof forceOn === "boolean" ? forceOn : !musicOn;
-    try {
-      if(want && !musicOn){
-        const Ctx = window.AudioContext || window.webkitAudioContext;
-        if(!Ctx) return;
-        audioCtx = new Ctx();
-        if(audioCtx.state === "suspended") audioCtx.resume();
-        const notes = [261.63, 329.63, 392.00, 493.88, 523.25, 392.00];
-        let i = 0;
-        musicInt = setInterval(()=>{
-          const o = audioCtx.createOscillator(), g = audioCtx.createGain();
-          o.type = "sine";
-          o.frequency.value = notes[i++ % notes.length];
-          g.gain.setValueAtTime(0.001, audioCtx.currentTime);
-          g.gain.exponentialRampToValueAtTime(0.035, audioCtx.currentTime + 0.2);
-          g.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 1.5);
-          o.connect(g); g.connect(audioCtx.destination);
-          o.start(); o.stop(audioCtx.currentTime + 1.6);
-        }, 1100);
-        musicOn = true;
-      } else if(!want && musicOn){
-        clearInterval(musicInt);
-        audioCtx?.close();
-        musicOn = false;
-      }
-    } catch(_){ musicOn = false; }
-    document.getElementById("musicBtn").textContent = musicOn ? "Music: On" : "Music: Off";
-  }
-  document.getElementById("musicBtn").addEventListener("click", ()=>toggleMusic());
-
-  const canvas = document.getElementById("fx"), ctx = canvas.getContext("2d");
-  let parts = [];
-  function resize(){ canvas.width = innerWidth; canvas.height = innerHeight; }
-  addEventListener("resize", resize); resize();
-  function burst(count=70, cx=null, cy=null){
-    const x0 = cx ?? canvas.width*(0.25+Math.random()*0.5);
-    const y0 = cy ?? canvas.height*(0.2+Math.random()*0.35);
-    const colors = ["#f7d98c","#ff7eb6","#b48cff","#fff"];
-    for(let i=0;i<count;i++){
-      const a = Math.random()*Math.PI*2, sp = 1.5+Math.random()*5.5;
-      parts.push({x:x0,y:y0,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,life:60+Math.random()*35,c:colors[i%colors.length],r:2+Math.random()*2.5});
-    }
-  }
-  document.addEventListener("pointerdown", e=>{
-    if(e.target.closest("button,textarea,video")) return;
-    burst(18, e.clientX, e.clientY);
-  });
-  (function loop(){
-    ctx.clearRect(0,0,canvas.width,canvas.height);
-    parts = parts.filter(p=>p.life>0);
-    for(const p of parts){
-      p.x+=p.vx; p.y+=p.vy; p.vy+=0.07; p.life--;
-      ctx.globalAlpha = Math.max(0,p.life/80);
-      ctx.fillStyle = p.c;
-      ctx.beginPath(); ctx.arc(p.x,p.y,p.r,0,Math.PI*2); ctx.fill();
-    }
-    requestAnimationFrame(loop);
-  })();
-})();
-</script>
-</body>
-</html>
+    const 
