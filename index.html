@@ -340,4 +340,132 @@ Your Person 💜</div>
     "10 sec tight hug due — yaad rakhna! 🤗❤️",
     "Abhi ek pyaari si selfie bhejo! 📸✨",
     "Next date par Arijit playlist + long drive! 🚗🎶",
-   
+   "1 'Tum sahi ho' certificate unlocked! 👑"
+  ];
+  let idx = 0, pIdx = 0, auto = true, sec = 0, noCount = 0, meter = 10, hugs = 0;
+  const audio = new Audio("arijit-song.mp3");
+  audio.loop = true;
+
+  function renderPhoto(){
+    const m = MEMORIES[pIdx];
+    const img = document.getElementById("photoEl");
+    img.style.animation = "none";
+    img.src = m.src;
+    setTimeout(()=>{ img.style.animation = "kenBurns 9s ease-in-out infinite alternate"; }, 20);
+    document.getElementById("reelTag").textContent = "10 Memories • " + (pIdx+1) + " / 10";
+    document.getElementById("capTitle").textContent = m.t;
+    document.getElementById("capNy").textContent = "“" + m.n + "”";
+    document.querySelectorAll(".dot").forEach((d,i)=>d.classList.toggle("active",i===pIdx));
+  }
+
+  const dots = document.getElementById("dots");
+  MEMORIES.forEach((_,i)=>{ const b=document.createElement("button"); b.type="button"; b.className="dot"+(i===0?" active":""); b.onclick=()=>{pIdx=i;renderPhoto();}; dots.appendChild(b); });
+
+  const cBox = document.getElementById("couponsBox");
+  COUPONS.forEach((txt,i)=>{ const d=document.createElement("div"); d.className="coupon"; d.textContent="Coupon 0"+(i+1)+" — Tap to Reveal ✨"; d.onclick=()=>{d.classList.add("open");d.textContent=txt;}; cBox.appendChild(d); });
+
+  const owBox = document.getElementById("openWhenBox");
+  OPEN_WHEN.forEach(item=>{ const d=document.createElement("div"); d.className="coupon"; d.textContent=item.q; d.onclick=()=>{d.classList.add("open");d.textContent=item.a;}; owBox.appendChild(d); });
+
+  window.goTo = function(n){
+    document.getElementById("s"+idx).classList.remove("active");
+    idx = ((n%TOTAL)+TOTAL)%TOTAL;
+    document.getElementById("s"+idx).classList.add("active");
+    document.getElementById("bar").style.width = ((idx+1)/TOTAL*100)+"%";
+    if(idx===1) renderPhoto();
+    scrollTo(0,0);
+  };
+  window.goScene = function(d){ window.goTo(idx+d); };
+  window.stepPhoto = function(d){ pIdx=(pIdx+d+MEMORIES.length)%MEMORIES.length; renderPhoto(); };
+  window.unlockGate = function(){
+    const v = document.getElementById("passInput").value.trim().toLowerCase();
+    if(v==="laddu"||v==="sonam"){ window.goTo(1); }
+    else { document.getElementById("lockStatus").textContent="Hint: laddu (ya SKIP dabao)"; }
+  };
+  window.spinMood = function(){
+    const pick = MOODS[Math.floor(Math.random()*MOODS.length)];
+    document.getElementById("spinRes").textContent = pick;
+  };
+  window.quizAns = function(q, msg){ document.getElementById("qa"+q).textContent = msg; };
+  window.fillMeter = function(){
+    meter = Math.min(100, meter + 30);
+    document.getElementById("meterFill").style.width = meter + "%";
+    document.getElementById("meterStatus").textContent = meter < 100 ? (meter + "% filled... aur dabao! ❤️") : "OVERLOAD 1000%! Laddu Level Pyaar 💖🔥";
+  };
+  window.moveNo = function(){
+    noCount++;
+    const x = Math.round((Math.random()*160)-80);
+    const y = Math.round((Math.random()*70)-35);
+    document.getElementById("noBtn").style.transform = "translate("+x+"px,"+y+"px)";
+    document.getElementById("yesStatus").textContent = noCount > 2 ? "Haaye itni zid! HAAN hi dabana padega 😂💜" : "Pakad ke dikhao! 😜";
+  };
+  window.sayYes = function(){
+    document.getElementById("yesStatus").textContent = "Mujhe pata tha! Love you Laddu ❤️✨";
+    setTimeout(()=>window.goTo(7), 650);
+  };
+  window.openLetter = function(){ document.getElementById("letter").classList.add("open"); };
+  window.sendHug = function(){
+    hugs++;
+    document.getElementById("hugStatus").textContent = "Hugs Sent: " + hugs + " 🤗❤️";
+  };
+  window.copyWish = function(){
+    const txt = "Happy New Year 2027, my Laddu (Sonam) ❤️✨ Always yours!";
+    navigator.clipboard?.writeText(txt);
+    document.getElementById("copyStatus").textContent = "Copied! Status ya chat mein paste kar lo.";
+  };
+  window.toggleAuto = function(){ auto=!auto; document.getElementById("autoBtn").textContent=auto?"Pause":"Auto"; };
+  window.toggleSong = function(){
+    const b=document.getElementById("musicBtn");
+    if(audio.paused){ audio.play().then(()=>{b.textContent="Song: On";}).catch(()=>{b.textContent="Song: N/A";}); }
+    else { audio.pause(); b.textContent="Song: Off"; }
+  };
+  window.setReply = function(t){ document.getElementById("replyText").value=t; };
+  window.sendWA = function(){
+    const t=document.getElementById("replyText").value.trim();
+    if(!t){ document.getElementById("replyStatus").textContent="Pehle kuch likh lo!"; return; }
+    open("https://wa.me/"+WA+"?text="+encodeURIComponent("Happy New Year 2027 ❤️ "+t),"_blank");
+  };
+
+  let tx = 0;
+  const st = document.getElementById("swipeStage");
+  st.addEventListener("touchstart", e=>{ tx = e.touches[0].clientX; }, {passive:true});
+  st.addEventListener("touchend", e=>{
+    const dx = e.changedTouches[0].clientX - tx;
+    if(Math.abs(dx) > 45) window.stepPhoto(dx < 0 ? 1 : -1);
+  }, {passive:true});
+
+  const fl = document.getElementById("floatLayer");
+  const gl = ["💜","✨","💗","💛","🌸"];
+  for(let i=0;i<14;i++){
+    const h = document.createElement("span");
+    h.className = "heart";
+    h.textContent = gl[i%gl.length];
+    h.style.left = (Math.random()*100)+"%";
+    h.style.animationDuration = (9+Math.random()*8)+"s";
+    h.style.animationDelay = (-Math.random()*10)+"s";
+    fl.appendChild(h);
+  }
+
+  document.addEventListener("pointerdown", e=>{
+    if(e.target.closest("button,a,input,textarea,video")) return;
+    const s = document.createElement("span");
+    s.className = "spark";
+    s.textContent = gl[Math.floor(Math.random()*gl.length)];
+    s.style.left = e.clientX+"px";
+    s.style.top = e.clientY+"px";
+    document.body.appendChild(s);
+    setTimeout(()=>s.remove(), 700);
+  });
+
+  setInterval(()=>{
+    const diff = Math.max(0, new Date("2027-01-01T00:00:00").getTime() - Date.now());
+    cdD.textContent = String(Math.floor(diff/86400000)).padStart(2,"0");
+    cdH.textContent = String(Math.floor((diff%86400000)/3600000)).padStart(2,"0");
+    cdM.textContent = String(Math.floor((diff%3600000)/60000)).padStart(2,"0");
+    cdS.textContent = String(Math.floor((diff%60000)/1000)).padStart(2,"0");
+    if(auto){ sec++; clock.textContent=String(Math.floor(sec/60)).padStart(2,"0")+":"+String(sec%60).padStart(2,"0"); }
+  },1000);
+})();
+</script>
+</body>
+</html>
