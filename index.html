@@ -6,140 +6,73 @@
 <meta name="theme-color" content="#14071f">
 <title>For My Laddu — 2027 ✨</title>
 <style>
-:root{
-  --gold:#f8dc93;
-  --rose:#ff7eb6;
-  --violet:#b892ff;
-  --bg1:#190829;
-  --bg2:#090410;
-  --ink:#f9f3ff;
-}
+:root{--gold:#f8dc93;--rose:#ff7eb6;--violet:#b892ff;--bg1:#190829;--bg2:#090410;--ink:#f9f3ff}
 *{box-sizing:border-box}
 html,body{margin:0;min-height:100%;background:radial-gradient(circle at 18% 12%,#561f73 0,transparent 44%),radial-gradient(circle at 84% 80%,#3c1154 0,transparent 48%),linear-gradient(160deg,var(--bg1),var(--bg2));color:var(--ink);font-family:Georgia,"Times New Roman",serif;overflow-x:hidden}
-body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.22;background-image:radial-gradient(#fff 1px,transparent 1px);background-size:28px 28px;z-index:0}
-#fx{position:fixed;inset:0;pointer-events:none;z-index:1}
-#bar{position:fixed;top:0;left:0;height:4px;width:16.6%;z-index:20;background:linear-gradient(90deg,var(--violet),var(--gold),var(--rose));transition:width .45s ease;box-shadow:0 0 16px #f7d98c88}
-
-.float-layer{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:2}
-.heart{position:absolute;bottom:-40px;font-size:18px;opacity:0;animation:floatUp linear infinite}
-@keyframes floatUp{
-  0%{transform:translateY(0) scale(.85);opacity:0}
-  15%{opacity:.75}
-  85%{opacity:.55}
-  100%{transform:translateY(-112vh) scale(1.25);opacity:0}
-}
-
-.topbar{position:fixed;top:12px;left:50%;transform:translateX(-50%);z-index:15;display:flex;gap:6px;align-items:center;padding:6px 10px;border-radius:999px;background:rgba(20,10,34,.85);backdrop-filter:blur(10px);border:1px solid rgba(247,217,140,.35);font:600 12px Arial,sans-serif;white-space:nowrap}
-.topbar button{margin:0;padding:6px 10px;font-size:11px;letter-spacing:.4px}
+#bar{position:fixed;top:0;left:0;height:4px;width:16.6%;z-index:20;background:linear-gradient(90deg,var(--violet),var(--gold),var(--rose));transition:width .4s ease}
+.topbar{position:fixed;top:12px;left:50%;transform:translateX(-50%);z-index:15;display:flex;gap:6px;align-items:center;padding:6px 10px;border-radius:999px;background:rgba(20,10,34,.9);border:1px solid rgba(247,217,140,.35);font:600 12px Arial,sans-serif;white-space:nowrap}
+.topbar button{margin:0;padding:6px 10px;font-size:11px}
 .timer{color:var(--gold);padding:0 4px;font-variant-numeric:tabular-nums}
-
 main{position:relative;z-index:5;min-height:100svh;display:grid;place-items:center;padding:74px 14px 56px}
-.scene{display:none;width:min(840px,100%);animation:rise .55s cubic-bezier(.2,.85,.25,1)}
+.scene{display:none;width:min(840px,100%)}
 .scene.active{display:block}
-@keyframes rise{from{opacity:0;transform:translateY(20px) scale(.98)}to{opacity:1;transform:none}}
-
-.card3d{
-  position:relative;
-  padding:clamp(22px,5vw,44px);
-  border-radius:28px;
-  background:linear-gradient(155deg,rgba(48,20,76,.92),rgba(17,9,30,.95));
-  border:1px solid rgba(247,217,140,.4);
-  box-shadow:0 28px 80px rgba(0,0,0,.68),inset 0 0 36px rgba(180,140,255,.14);
-  text-align:center;
-}
+.card3d{padding:clamp(22px,5vw,42px);border-radius:28px;background:linear-gradient(155deg,rgba(48,20,76,.94),rgba(17,9,30,.96));border:1px solid rgba(247,217,140,.4);box-shadow:0 24px 70px rgba(0,0,0,.65);text-align:center}
 .tag{font:700 11px Arial,sans-serif;letter-spacing:3px;text-transform:uppercase;color:var(--gold)}
-h1{font-size:clamp(34px,9vw,70px);line-height:1.05;margin:14px 0;color:var(--gold);text-shadow:0 0 28px rgba(247,217,140,.42)}
-h2{font-size:clamp(26px,6.5vw,44px);line-height:1.15;margin:12px 0;color:#f7e8ff}
+h1{font-size:clamp(34px,9vw,68px);line-height:1.05;margin:14px 0;color:var(--gold)}
+h2{font-size:clamp(26px,6.5vw,42px);line-height:1.15;margin:12px 0;color:#f7e8ff}
 p{font:15px/1.8 Arial,sans-serif;color:#ede3fa;max-width:640px;margin:12px auto}
 .muted{font-size:12px;color:#c7b6de}
-
 .countdown{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:14px 0 10px}
 .cd-box{min-width:72px;padding:10px 12px;border-radius:16px;background:rgba(255,255,255,.06);border:1px solid rgba(247,217,140,.35)}
 .cd-num{font:700 22px/1 Arial,sans-serif;color:var(--gold)}
 .cd-lbl{font:700 10px/1.4 Arial,sans-serif;letter-spacing:1.4px;text-transform:uppercase;color:#d6c7eb;margin-top:4px}
-
 .lock-row{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:14px 0 6px}
-.lock-input{padding:12px 16px;border-radius:999px;border:1px solid rgba(247,217,140,.55);background:rgba(10,5,18,.8);color:#fff;font:14px Arial,sans-serif;width:min(260px,100%);text-align:center}
-
-button,.btn-link{
-  display:inline-block;text-decoration:none;
-  border:1px solid rgba(247,217,140,.75);border-radius:999px;
-  padding:13px 22px;margin:8px 5px;
-  background:linear-gradient(120deg,#622682,#2a1040);color:#fff;
-  font:700 12px/1 Arial,sans-serif;letter-spacing:1px;cursor:pointer;
-  box-shadow:0 10px 26px rgba(0,0,0,.45);transition:.2s transform,.2s box-shadow;
-}
-button:hover,.btn-link:hover{transform:translateY(-2px);box-shadow:0 0 22px rgba(247,217,140,.38)}
+.lock-input{padding:12px 16px;border-radius:999px;border:1px solid rgba(247,217,140,.55);background:rgba(10,5,18,.85);color:#fff;font:14px Arial,sans-serif;width:min(240px,100%);text-align:center}
+button,.btn-link{display:inline-block;text-decoration:none;border:1px solid rgba(247,217,140,.75);border-radius:999px;padding:12px 20px;margin:7px 4px;background:linear-gradient(120deg,#622682,#2a1040);color:#fff;font:700 12px/1 Arial,sans-serif;letter-spacing:1px;cursor:pointer}
 button.ghost{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.28)}
-button.chip{padding:8px 14px;font-size:11px;margin:4px 4px 8px 0;background:rgba(255,126,182,.16);border-color:rgba(255,126,182,.55)}
-
-.stage{margin:20px auto 12px;max-width:520px;touch-action:pan-y}
-.frame3d{
-  background:linear-gradient(180deg,#fffaf2,#f3e5d0);color:#341b38;
-  padding:14px 14px 18px;border-radius:20px;overflow:hidden;
-  box-shadow:0 24px 55px rgba(0,0,0,.62),0 0 0 1px rgba(247,217,140,.5);
-}
+button.chip{padding:8px 14px;font-size:11px;background:rgba(255,126,182,.16);border-color:rgba(255,126,182,.55)}
+.stage{margin:18px auto 12px;max-width:520px;touch-action:pan-y}
+.frame3d{background:#fff8ee;color:#341b38;padding:14px;border-radius:20px}
 .photo-wrap{overflow:hidden;border-radius:14px;background:#1b0f26}
-.photo-wrap img{width:100%;height:clamp(260px,54vw,430px);object-fit:cover;object-position:center 20%;display:block;animation:kenBurns 9s ease-in-out infinite alternate}
-@keyframes kenBurns{from{transform:scale(1)}to{transform:scale(1.08)}}
-.cap-title{margin-top:12px;font:700 13px Arial,sans-serif;color:#7a2b6d;letter-spacing:.4px}
+.photo-wrap img{width:100%;height:clamp(250px,54vw,420px);object-fit:cover;object-position:center 20%;display:block}
+.cap-title{margin-top:12px;font:700 13px Arial,sans-serif;color:#7a2b6d}
 .cap-ny{margin-top:6px;font:italic 16px/1.55 Georgia,serif;color:#2e1733}
-.dots{display:flex;justify-content:center;gap:7px;margin:14px 0;flex-wrap:wrap}
+.dots{display:flex;justify-content:center;gap:7px;margin:12px 0;flex-wrap:wrap}
 .dot{width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,.25);border:none;padding:0;margin:0;cursor:pointer}
 .dot.active{width:24px;border-radius:999px;background:var(--gold)}
-
-video.reel{width:100%;max-height:460px;border-radius:18px;background:#050308;border:1px solid rgba(247,217,140,.45);margin-top:12px}
-
-.coupons{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:18px 0}
-.coupon{
-  padding:18px 14px;border-radius:18px;cursor:pointer;
-  background:linear-gradient(145deg,rgba(255,126,182,.18),rgba(247,217,140,.12));
-  border:1px dashed rgba(247,217,140,.75);transition:.25s transform,.25s background;
-}
-.coupon:hover{transform:translateY(-4px)}
-.coupon.open{background:linear-gradient(145deg,#fff6e5,#f8e1ff);color:#35193d;border-style:solid}
-.coupon-title{font:700 12px Arial,sans-serif;letter-spacing:1px;text-transform:uppercase;color:var(--gold)}
-.coupon.open .coupon-title{color:#7a2b6d}
-.coupon-val{margin-top:8px;font:600 14px/1.45 Arial,sans-serif}
-
-.env{font-size:94px;display:inline-block;cursor:pointer;filter:drop-shadow(0 0 22px rgba(255,126,182,.55));animation:pulse 2s infinite}
-@keyframes pulse{50%{transform:scale(1.1)}}
-.letter{display:none;text-align:left;background:#fff8ee;color:#3d2242;border-radius:18px;padding:24px;margin:18px auto;font:15px/1.85 Arial,sans-serif;box-shadow:0 18px 45px rgba(0,0,0,.55);border-left:5px solid var(--rose);white-space:pre-line}
-.letter.open{display:block;animation:rise .5s ease}
-.promises{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
-.pill{font:700 11px Arial,sans-serif;padding:6px 12px;border-radius:999px;background:rgba(122,43,109,.1);color:#5b1e54;border:1px solid rgba(122,43,109,.25)}
-
+video.reel{width:100%;max-height:440px;border-radius:18px;background:#050308;margin-top:10px}
+.coupons{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:16px 0}
+.coupon{padding:18px 14px;border-radius:18px;cursor:pointer;background:rgba(255,126,182,.16);border:1px dashed rgba(247,217,140,.75)}
+.coupon.open{background:#fff6e5;color:#35193d;border-style:solid}
+.env{font-size:88px;cursor:pointer;display:inline-block}
+.letter{display:none;text-align:left;background:#fff8ee;color:#3d2242;border-radius:18px;padding:22px;margin:16px auto;font:15px/1.85 Arial,sans-serif;white-space:pre-line;border-left:5px solid var(--rose)}
+.letter.open{display:block}
 .reply-box{margin-top:18px;text-align:left;background:rgba(255,255,255,.06);border:1px solid rgba(247,217,140,.35);border-radius:20px;padding:18px}
-textarea{width:100%;min-height:115px;border-radius:14px;border:1px solid rgba(247,217,140,.45);background:rgba(10,5,18,.75);color:#fff;padding:12px 14px;font:14px/1.6 Arial,sans-serif;resize:vertical}
+textarea{width:100%;min-height:110px;border-radius:14px;border:1px solid rgba(247,217,140,.45);background:rgba(10,5,18,.8);color:#fff;padding:12px;font:14px/1.6 Arial,sans-serif}
 .status{font:600 12px Arial,sans-serif;color:var(--gold);min-height:18px;margin-top:8px}
 </style>
 </head>
 <body>
 <div id="bar"></div>
-<div class="float-layer" id="floatLayer"></div>
-<canvas id="fx"></canvas>
-
-<audio id="hindiAudio" src="arijit-song.mp3" preload="auto" loop></audio>
-
 <div class="topbar">
-  <button type="button" class="ghost" id="prevBtn">←</button>
+  <button type="button" class="ghost" onclick="window.goScene(-1)">←</button>
   <span class="timer" id="clock">00:00</span>
-  <button type="button" class="ghost" id="autoBtn">Pause</button>
-  <button type="button" class="ghost" id="musicBtn">Song: Off</button>
-  <button type="button" class="ghost" id="nextBtn">→</button>
+  <button type="button" class="ghost" id="autoBtn" onclick="window.toggleAuto()">Pause</button>
+  <button type="button" class="ghost" id="musicBtn" onclick="window.toggleSong()">Song: Off</button>
+  <button type="button" class="ghost" onclick="window.goScene(1)">→</button>
 </div>
 
 <main>
   <section class="scene active" id="s0">
     <div class="card3d">
       <div class="tag">2027 • Secret Gate For Laddu</div>
-      <div style="font-size:64px">🔐💜</div>
+      <div style="font-size:60px">🔐💜</div>
       <h1>Hey, Laddu!</h1>
-      <p>Oye Sonam madam… ye surprise unlock karne ke liye chhota sa password daalo. Hint: <strong>Mera pyaara sa nickname</strong> (5 letters). 😌</p>
+      <p>Oye Sonam madam… password daalo: <strong>laddu</strong> (ya SKIP dabao).</p>
       <div class="lock-row">
         <input class="lock-input" id="passInput" type="text" placeholder="Type laddu...">
-        <button type="button" id="unlockBtn">UNLOCK ✨</button>
-        <button type="button" class="ghost" id="skipLockBtn">SKIP</button>
+        <button type="button" onclick="window.unlockGate()">UNLOCK ✨</button>
+        <button type="button" class="ghost" onclick="window.goTo(1)">SKIP</button>
       </div>
       <div class="status" id="lockStatus"></div>
       <div class="countdown">
@@ -148,15 +81,15 @@ textarea{width:100%;min-height:115px;border-radius:14px;border:1px solid rgba(24
         <div class="cd-box"><div class="cd-num" id="cdM">00</div><div class="cd-lbl">Mins</div></div>
         <div class="cd-box"><div class="cd-num" id="cdS">00</div><div class="cd-lbl">Secs</div></div>
       </div>
-      <button type="button" id="startBtn">BEGIN OUR 2027 STORY ✨</button>
-      <div class="muted">Song file: <code>arijit-song.mp3</code> (GitHub repo root mein).</div>
+      <button type="button" onclick="window.goTo(1)">BEGIN OUR 2027 STORY ✨</button>
+      <div class="muted">Song file: <code>arijit-song.mp3</code> (repo root mein).</div>
     </div>
   </section>
 
   <section class="scene" id="s1">
     <div class="card3d">
       <div class="tag" id="reelTag">10 Memories • 1 / 10</div>
-      <h2>Our 3D Memory Reel, Laddu 📸</h2>
+      <h2>Our Memory Reel, Laddu 📸</h2>
       <div class="stage" id="swipeStage">
         <div class="frame3d">
           <div class="photo-wrap"><img id="photoEl" src="photo-1.jpg" alt="Memory photo"></div>
@@ -165,11 +98,9 @@ textarea{width:100%;min-height:115px;border-radius:14px;border:1px solid rgba(24
         </div>
       </div>
       <div class="dots" id="dots"></div>
-      <div>
-        <button type="button" class="ghost" id="prevPhotoBtn">Prev Photo</button>
-        <button type="button" class="ghost" id="nextPhotoBtn">Next Photo</button>
-        <button type="button" id="toVideoBtn">VIDEO DEKHO 🎬</button>
-      </div>
+      <button type="button" class="ghost" onclick="window.stepPhoto(-1)">Prev</button>
+      <button type="button" class="ghost" onclick="window.stepPhoto(1)">Next</button>
+      <button type="button" onclick="window.goTo(2)">VIDEO DEKHO 🎬</button>
     </div>
   </section>
 
@@ -177,204 +108,135 @@ textarea{width:100%;min-height:115px;border-radius:14px;border:1px solid rgba(24
     <div class="card3d">
       <div class="tag">Cinema Moment</div>
       <h2>Press Play, Meri Laddu 🎥</h2>
-      <p>Ek chhota sa moving surprise — kyunki tumhari hasi pause button ke layak nahi hai.</p>
-      <video class="reel" controls playsinline preload="metadata" id="reelVideo">
+      <video class="reel" controls playsinline preload="metadata">
         <source src="our-video.mp4" type="video/mp4">
       </video>
-      <div class="muted" id="vidNote" style="margin-top:8px"></div>
-      <button type="button" id="toCouponBtn">2027 LOVE COUPONS 🎟️</button>
+      <button type="button" onclick="window.goTo(3)">2027 LOVE COUPONS 🎟️</button>
     </div>
   </section>
 
   <section class="scene" id="s3">
     <div class="card3d">
-      <div class="tag">Redeem Anytime In 2027</div>
+      <div class="tag">2027 Perks</div>
       <h2>Tap Your 4 Love Coupons 🎟️</h2>
-      <p>Har coupon par tap karke dekho — 2027 mein tumhari VIP perks unlock hongi.</p>
       <div class="coupons" id="couponsBox"></div>
-      <button type="button" id="toLetterBtn">OPEN SECRET LETTER 💌</button>
+      <button type="button" onclick="window.goTo(4)">OPEN SECRET LETTER 💌</button>
     </div>
   </section>
 
   <section class="scene" id="s4">
     <div class="card3d">
-      <div class="tag">Confidential • Only For Sonam</div>
+      <div class="tag">Only For Sonam</div>
       <h2>Tap The Envelope 💌</h2>
-      <div class="env" role="button" tabindex="0" id="envBtn">💌</div>
+      <div class="env" onclick="window.openLetter()">💌</div>
+      <div class="letter" id="letter">Dear Laddu (Sonam) ❤️
 
-      <div class="letter" id="letter"></div>
-      <div class="promises" id="promiseRow" style="display:none;justify-content:center">
-        <span class="pill">✨ Kam Gussa, Zyada Dates</span>
-        <span class="pill">😂 Unlimited Nok-Jhok</span>
-        <span class="pill">💜 Always In Your Corner</span>
-      </div>
+Happy New Year 2027, madam! 😂🎆
+Tum jitna tang karti ho na, par tumhari smile sab kuch bhula deti hai. 2027 mein tumhare saare sapne poore hon.
 
+Hamesha tumhara,
+Your Person 💜</div>
       <div class="reply-box">
-        <div class="tag" style="margin-bottom:8px">Apni Baat Yahan Likho (Main Dekh Sakoon)</div>
-        <p class="muted" style="margin:0 0 10px">Laddu, 2027 ke liye tumhara wish, complaint ya dil ki baat yahan likh do — ya 1-tap mood chuno.</p>
-        <div>
-          <button type="button" class="chip" data-quick="Happy 2027! Tum bhi kam tang kiya karo 😂❤️">😜 Funny Reply</button>
-          <button type="button" class="chip" data-quick="Rula diya na pagal! Happy New Year, thank you for everything 💜">🥺 Emotional</button>
-          <button type="button" class="chip" data-quick="Happy New Year 2027 jaan, hamesha saath rahenge ❤️✨">💖 Pure Love</button>
-        </div>
-        <textarea id="replyText" placeholder="Yahan likho... (e.g., Happy New Year! Tum bhi kam tang kiya karo 😂❤️)"></textarea>
+        <div class="tag" style="margin-bottom:8px">Apni Baat Yahan Likho</div>
+        <button type="button" class="chip" onclick="window.setReply('Happy 2027! Tum bhi kam tang kiya karo 😂❤️')">😜 Funny</button>
+        <button type="button" class="chip" onclick="window.setReply('Happy New Year 2027 jaan, hamesha saath rahenge ❤️✨')">💖 Love</button>
+        <textarea id="replyText" placeholder="Yahan likho..."></textarea>
         <div style="margin-top:10px">
-          <button type="button" id="saveReplyBtn">SAVE REPLY</button>
-          <button type="button" class="ghost" id="copyReplyBtn">COPY TEXT</button>
-          <button type="button" class="ghost" id="dlReplyBtn">DOWNLOAD .TXT</button>
-          <button type="button" id="waBtn">SEND ON WHATSAPP</button>
+          <button type="button" onclick="window.sendWA()">SEND ON WHATSAPP</button>
         </div>
         <div class="status" id="replyStatus"></div>
       </div>
-
-      <button type="button" style="margin-top:14px" id="toFinaleBtn">GRAND FINALE ✨</button>
+      <button type="button" style="margin-top:12px" onclick="window.goTo(5)">GRAND FINALE ✨</button>
     </div>
   </section>
 
   <section class="scene" id="s5">
     <div class="card3d">
-      <div class="tag">Forever & Always</div>
       <h1>Happy New Year<br>2027, Laddu!</h1>
-      <p>Laugh harder, dream bigger, keep annoying me — and never stop shining. 💖💜💛</p>
-      <div>
-        <button type="button" id="moreFxBtn">MORE FIREWORKS 🎆</button>
-        <a class="btn-link" href="https://open.spotify.com/search/Arijit%20Singh%20romantic" target="_blank" rel="noopener">ARIJIT ROMANTIC QUEUE 🎧</a>
-        <button type="button" class="ghost" id="replayBtn">REPLAY ↻</button>
-      </div>
+      <p>Keep shining, Sonam madam. 💖💜</p>
+      <a class="btn-link" href="https://open.spotify.com/search/Arijit%20Singh%20romantic" target="_blank" rel="noopener">ARIJIT QUEUE 🎧</a>
+      <button type="button" class="ghost" onclick="window.goTo(0)">REPLAY ↻</button>
     </div>
   </section>
 </main>
 
 <script>
 (function(){
-  const WHATSAPP_NUMBER = "917014467721";
+  const WA = "917014467721";
   const MEMORIES = [
-    {src:"photo-1.jpg", title:"Memory 01 • Cake & masti", ny:"2027 mein har subah tumhari ek pyaari si muskaan se shuru ho, Laddu. ☀️❤️"},
-    {src:"photo-2.jpg", title:"Memory 02 • Cream wali shararat", ny:"Naye saal mein drama kam aur hamari yaadein zyada hon! 🎬😂"},
-    {src:"photo-3.jpg", title:"Memory 03 • Birthday vibes", ny:"Duniya badalti rahe, bas tumhara haath mere haath mein rahe. 🤝💜"},
-    {src:"photo-4.jpg", title:"Memory 04 • Squad & smiles", ny:"Tumhari smile 2027 ka sabse mehenga aur best gift hai. ✨😊"},
-    {src:"photo-5.jpg", title:"Memory 05 • Filter mood", ny:"Bade ho jaayein ya nahi, bachpana kabhi khatam na ho! 😜🎉"},
-    {src:"photo-6.jpg", title:"Memory 06 • Filmy edit", ny:"Har chhote din ko bhi festival banake manayenge is saal. 🎂🥂"},
-    {src:"photo-7.jpg", title:"Memory 07 • Sunglasses swag", ny:"Shor mein bhi tum meri sabse shaant aur pyaari aadat ho. 🌙💗"},
-    {src:"photo-8.jpg", title:"Memory 08 • Saree collage", ny:"2027 mein bhi tum jeetogi, bas mujhe thoda chance de dena. 😂👑"},
-    {src:"photo-9.jpg", title:"Memory 09 • Grace & mehendi", ny:"Tumhari aankhon ki chamak kabhi kam na ho, meri jaan. 🌟💛"},
-    {src:"photo-10.jpg", title:"Memory 10 • Still my favourite", ny:"Saal badla hai, pyaar aur gehra hua hai — Happy 2027, Laddu! ❤️🎆"}
+    {src:"photo-1.jpg",t:"Memory 01",n:"2027 mein har subah tumhari muskaan se shuru ho. ☀️❤️"},
+    {src:"photo-2.jpg",t:"Memory 02",n:"Naye saal mein drama kam, yaadein zyada! 🎬😂"},
+    {src:"photo-3.jpg",t:"Memory 03",n:"Tumhara haath hamesha mere haath mein rahe. 🤝💜"},
+    {src:"photo-4.jpg",t:"Memory 04",n:"Tumhari smile 2027 ka best gift hai. ✨😊"},
+    {src:"photo-5.jpg",t:"Memory 05",n:"Bachpana kabhi khatam na ho! 😜🎉"},
+    {src:"photo-6.jpg",t:"Memory 06",n:"Har chhote din ko festival banayenge. 🎂🥂"},
+    {src:"photo-7.jpg",t:"Memory 07",n:"Tum meri sabse shaant aadat ho. 🌙💗"},
+    {src:"photo-8.jpg",t:"Memory 08",n:"2027 mein bhi tum jeetogi! 😂👑"},
+    {src:"photo-9.jpg",t:"Memory 09",n:"Aankhon ki chamak kabhi kam na ho. 🌟💛"},
+    {src:"photo-10.jpg",t:"Memory 10",n:"Happy 2027, Laddu! ❤️🎆"}
   ];
   const COUPONS = [
-    {t:"Coupon 01", v:"1 Free Ice-Cream / Momos Date 🍨"},
-    {t:"Coupon 02", v:"'Tum Sahi, Main Galat' Immunity Pass 👑"},
-    {t:"Coupon 03", v:"Unlimited Tight Hugs Voucher 🤗"},
-    {t:"Coupon 04", v:"Long Drive / Late Night Call Pass 🌙"}
+    "1 Free Ice-Cream / Momos Date 🍨",
+    "'Tum Sahi, Main Galat' Pass 👑",
+    "Unlimited Tight Hugs 🤗",
+    "Long Drive / Late Night Call 🌙"
   ];
-  const LETTER_TEXT =
-`Dear Laddu (Sonam) ❤️
-
-Happy New Year 2027, madam! 😂🎆
-
-Sach bolun? Tum jitna tang karti ho na, kabhi-kabhi lagta hai tumhara complaint box khol loon… par jaise hi tumhari smile yaad aati hai, saara gussa hawa ho jaata hai. 😜
-
-Thoda emotional bhi hoon aaj — thank you meri zindagi ko itna warm, real aur special banane ke liye. Tum sirf meri gf nahi ho, meri sukoon wali jagah ho. 2027 mein tumhare saare sapne poore hon, aur main har mod par tumhare saath khada rahoon.
-
-Hamesha tumhara,
-Your Person 💜`;
-
-  let sceneIdx = 0, photoIdx = 0, autoPlay = true, elapsed = 0, letterTyped = false;
-  const totalScenes = 6;
-
-  function go(n){
-    document.getElementById("s"+sceneIdx).classList.remove("active");
-    sceneIdx = ((n % totalScenes) + totalScenes) % totalScenes;
-    document.getElementById("s"+sceneIdx).classList.add("active");
-    document.getElementById("bar").style.width = ((sceneIdx+1)/totalScenes*100) + "%";
-    if(sceneIdx === 1) renderPhoto();
-    if(sceneIdx === 5) burst(120);
-    window.scrollTo(0, 0);
-  }
+  let idx = 0, pIdx = 0, auto = true, sec = 0;
+  const audio = new Audio("arijit-song.mp3");
+  audio.loop = true;
 
   function renderPhoto(){
-    const m = MEMORIES[photoIdx];
-    const img = document.getElementById("photoEl");
-    img.style.animation = "none";
-    img.src = m.src;
-    img.alt = m.title;
-    requestAnimationFrame(()=>{ img.style.animation = "kenBurns 9s ease-in-out infinite alternate"; });
-    document.getElementById("reelTag").textContent = `10 Memories • ${photoIdx+1} / ${MEMORIES.length}`;
-    document.getElementById("capTitle").textContent = m.title;
-    document.getElementById("capNy").textContent = "“" + m.ny + "”";
-    document.querySelectorAll(".dot").forEach((d,i)=>d.classList.toggle("active", i===photoIdx));
+    const m = MEMORIES[pIdx];
+    document.getElementById("photoEl").src = m.src;
+    document.getElementById("reelTag").textContent = "10 Memories • " + (pIdx+1) + " / 10";
+    document.getElementById("capTitle").textContent = m.t;
+    document.getElementById("capNy").textContent = "“" + m.n + "”";
+    document.querySelectorAll(".dot").forEach((d,i)=>d.classList.toggle("active",i===pIdx));
   }
+  const dots = document.getElementById("dots");
+  MEMORIES.forEach((_,i)=>{ const b=document.createElement("button"); b.type="button"; b.className="dot"+(i===0?" active":""); b.onclick=()=>{pIdx=i;renderPhoto();}; dots.appendChild(b); });
 
-  function nextPhoto(){ photoIdx = (photoIdx+1)%MEMORIES.length; renderPhoto(); }
-  function prevPhoto(){ photoIdx = (photoIdx-1+MEMORIES.length)%MEMORIES.length; renderPhoto(); }
+  const cBox = document.getElementById("couponsBox");
+  COUPONS.forEach((txt,i)=>{ const d=document.createElement("div"); d.className="coupon"; d.textContent="Coupon 0"+(i+1)+" — Tap"; d.onclick=()=>{d.classList.add("open");d.textContent=txt;}; cBox.appendChild(d); });
 
-  const dotsBox = document.getElementById("dots");
-  MEMORIES.forEach((_,i)=>{
-    const b = document.createElement("button");
-    b.type = "button";
-    b.className = "dot" + (i===0?" active":"");
-    b.addEventListener("click", ()=>{ photoIdx=i; renderPhoto(); });
-    dotsBox.appendChild(b);
-  });
+  window.goTo = function(n){
+    document.getElementById("s"+idx).classList.remove("active");
+    idx = ((n%6)+6)%6;
+    document.getElementById("s"+idx).classList.add("active");
+    document.getElementById("bar").style.width = ((idx+1)/6*100)+"%";
+    if(idx===1) renderPhoto();
+    scrollTo(0,0);
+  };
+  window.goScene = function(d){ window.goTo(idx+d); };
+  window.stepPhoto = function(d){ pIdx=(pIdx+d+MEMORIES.length)%MEMORIES.length; renderPhoto(); };
+  window.unlockGate = function(){
+    const v = document.getElementById("passInput").value.trim().toLowerCase();
+    if(v==="laddu"||v==="sonam"){ window.goTo(1); }
+    else { document.getElementById("lockStatus").textContent="Hint: laddu (ya SKIP dabao)"; }
+  };
+  window.openLetter = function(){ document.getElementById("letter").classList.add("open"); };
+  window.toggleAuto = function(){ auto=!auto; document.getElementById("autoBtn").textContent=auto?"Pause":"Auto"; };
+  window.toggleSong = function(){
+    const b=document.getElementById("musicBtn");
+    if(audio.paused){ audio.play().then(()=>{b.textContent="Song: On";}).catch(()=>{b.textContent="Song: N/A";}); }
+    else { audio.pause(); b.textContent="Song: Off"; }
+  };
+  window.setReply = function(t){ document.getElementById("replyText").value=t; };
+  window.sendWA = function(){
+    const t=document.getElementById("replyText").value.trim();
+    if(!t){ document.getElementById("replyStatus").textContent="Pehle kuch likh lo!"; return; }
+    open("https://wa.me/"+WA+"?text="+encodeURIComponent("Happy 2027 ❤️ "+t),"_blank");
+  };
 
-  const couponsBox = document.getElementById("couponsBox");
-  COUPONS.forEach(c=>{
-    const card = document.createElement("div");
-    card.className = "coupon";
-    card.innerHTML = `<div class="coupon-title">${c.t}</div><div class="coupon-val">Tap to Reveal ✨</div>`;
-    card.addEventListener("click", ()=>{
-      card.classList.add("open");
-      card.querySelector(".coupon-val").textContent = c.v;
-      burst(35);
-    });
-    couponsBox.appendChild(card);
-  });
-
-  function checkPass(){
-    const val = document.getElementById("passInput").value.trim().toLowerCase();
-    const st = document.getElementById("lockStatus");
-    if(val === "laddu" || val === "sonam"){
-      st.textContent = "Unlocked! Welcome meri Laddu 💜";
-      burst(95);
-      toggleMusic(true);
-      setTimeout(()=>go(1), 450);
-    } else {
-      st.textContent = "Arre nahi! Hint: laddu (ya SKIP dabao).";
-    }
-  }
-  document.getElementById("unlockBtn").addEventListener("click", checkPass);
-  document.getElementById("skipLockBtn").addEventListener("click", ()=>{ toggleMusic(true); go(1); });
-  document.getElementById("startBtn").addEventListener("click", ()=>{ burst(90); toggleMusic(true); go(1); });
-
-  document.getElementById("prevBtn").addEventListener("click", ()=>go(sceneIdx-1));
-  document.getElementById("nextBtn").addEventListener("click", ()=>go(sceneIdx+1));
-  document.getElementById("prevPhotoBtn").addEventListener("click", prevPhoto);
-  document.getElementById("nextPhotoBtn").addEventListener("click", nextPhoto);
-  document.getElementById("toVideoBtn").addEventListener("click", ()=>go(2));
-  document.getElementById("toCouponBtn").addEventListener("click", ()=>go(3));
-  document.getElementById("toLetterBtn").addEventListener("click", ()=>go(4));
-  document.getElementById("toFinaleBtn").addEventListener("click", ()=>go(5));
-  document.getElementById("replayBtn").addEventListener("click", ()=>go(0));
-  document.getElementById("moreFxBtn").addEventListener("click", ()=>burst(140));
-
-  document.getElementById("envBtn").addEventListener("click", ()=>{
-    const box = document.getElementById("letter");
-    box.classList.add("open");
-    burst(60);
-    if(letterTyped) return;
-    letterTyped = true;
-    box.textContent = "";
-    let i = 0;
-    const iv = setInterval(()=>{
-      box.textContent += LETTER_TEXT[i++];
-      if(i >= LETTER_TEXT.length){
-        clearInterval(iv);
-        document.getElementById("promiseRow").style.display = "flex";
-      }
-    }, 16);
-  });
-
-  const swipeStage = document.getElementById("swipeStage");
-  let touchX = 0;
-  swipeStage.addEventListener("touchstart", e=>{ touchX = e.touches[0].clientX; }, {passive:true});
-  swipeStage.addEventListener("touchend", e=>{
-    const 
+  setInterval(()=>{
+    const diff = Math.max(0, new Date("2027-01-01T00:00:00").getTime() - Date.now());
+    cdD.textContent = String(Math.floor(diff/86400000)).padStart(2,"0");
+    cdH.textContent = String(Math.floor((diff%86400000)/3600000)).padStart(2,"0");
+    cdM.textContent = String(Math.floor((diff%3600000)/60000)).padStart(2,"0");
+    cdS.textContent = String(Math.floor((diff%60000)/1000)).padStart(2,"0");
+    if(auto){ sec++; clock.textContent=String(Math.floor(sec/60)).padStart(2,"0")+":"+String(sec%60).padStart(2,"0"); }
+  },1000);
+})();
+</script>
+</body>
+</html>
