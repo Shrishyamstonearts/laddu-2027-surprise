@@ -9,7 +9,7 @@
 :root{--gold:#f8dc93;--rose:#ff7eb6;--violet:#b892ff;--bg1:#190829;--bg2:#090410;--ink:#f9f3ff}
 *{box-sizing:border-box}
 html,body{margin:0;min-height:100%;background:radial-gradient(circle at 18% 12%,#561f73 0,transparent 44%),radial-gradient(circle at 84% 80%,#3c1154 0,transparent 48%),linear-gradient(160deg,var(--bg1),var(--bg2));color:var(--ink);font-family:Georgia,"Times New Roman",serif;overflow-x:hidden}
-#bar{position:fixed;top:0;left:0;height:4px;width:14%;z-index:20;background:linear-gradient(90deg,var(--violet),var(--gold),var(--rose));transition:width .4s ease}
+#bar{position:fixed;top:0;left:0;height:4px;width:11%;z-index:20;background:linear-gradient(90deg,var(--violet),var(--gold),var(--rose));transition:width .4s ease}
 .float-layer{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:1}
 .heart{position:absolute;bottom:-40px;font-size:18px;opacity:0;animation:floatUp linear infinite}
 @keyframes floatUp{0%{transform:translateY(0) scale(.85);opacity:0}15%{opacity:.7}85%{opacity:.5}100%{transform:translateY(-112vh) scale(1.2);opacity:0}}
@@ -28,7 +28,7 @@ main{position:relative;z-index:5;min-height:100svh;display:grid;place-items:cent
 .card3d{padding:clamp(22px,5vw,42px);border-radius:28px;background:linear-gradient(155deg,rgba(48,20,76,.93),rgba(17,9,30,.96));border:1px solid rgba(247,217,140,.42);box-shadow:0 24px 70px rgba(0,0,0,.68);text-align:center}
 .tag{font:700 11px Arial,sans-serif;letter-spacing:3px;text-transform:uppercase;color:var(--gold)}
 h1{font-size:clamp(34px,9vw,68px);line-height:1.05;margin:14px 0;color:var(--gold);text-shadow:0 0 24px rgba(248,220,147,.35)}
-h2{font-size:clamp(26px,6.5vw,42px);line-height:1.15;margin:12px 0;color:#f7e8ff}
+h2{font-size:clamp(24px,6vw,40px);line-height:1.15;margin:12px 0;color:#f7e8ff}
 p{font:15px/1.8 Arial,sans-serif;color:#ede3fa;max-width:640px;margin:12px auto}
 .muted{font-size:12px;color:#c7b6de}
 
@@ -59,9 +59,24 @@ button.chip{padding:8px 14px;font-size:11px;background:rgba(255,126,182,.16);bor
 video.reel{width:100%;max-height:440px;border-radius:18px;background:#050308;margin-top:10px}
 
 .coupons{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:16px 0}
-.coupon{padding:18px 14px;border-radius:18px;cursor:pointer;background:rgba(255,126,182,.16);border:1px dashed rgba(247,217,140,.75);transition:.25s transform}
+.coupon{padding:18px 14px;border-radius:18px;cursor:pointer;background:rgba(255,126,182,.16);border:1px dashed rgba(247,217,140,.75);transition:.25s transform;font:600 14px/1.45 Arial,sans-serif}
 .coupon:hover{transform:translateY(-3px)}
 .coupon.open{background:#fff6e5;color:#35193d;border-style:solid;font-weight:700}
+
+.quiz-box{margin:14px auto;text-align:left;max-width:600px;background:rgba(255,255,255,.06);border:1px solid rgba(247,217,140,.3);border-radius:18px;padding:14px 16px}
+.quiz-q{font:700 14px/1.5 Arial,sans-serif;color:var(--gold);margin-bottom:8px}
+.quiz-ans{font:600 12px Arial,sans-serif;color:#ff9fd0;min-height:16px;margin-top:6px}
+
+.meter-wrap{width:100%;max-width:460px;height:22px;background:rgba(255,255,255,.12);border-radius:999px;margin:14px auto;overflow:hidden;border:1px solid rgba(247,217,140,.45)}
+.meter-fill{height:100%;width:10%;background:linear-gradient(90deg,var(--rose),var(--gold));transition:width .35s ease}
+
+.spin-box{margin:16px auto;padding:18px;border-radius:20px;max-width:520px;background:rgba(255,255,255,.07);border:1px solid rgba(247,217,140,.4)}
+.spin-res{font:700 16px/1.5 Arial,sans-serif;color:#fff;min-height:26px;margin-top:10px}
+
+.cert{margin:18px auto;padding:20px;max-width:560px;border-radius:20px;background:linear-gradient(145deg,#fff9ec,#f7e3ff);color:#3b1a42;border:3px double #b67b2f;box-shadow:0 16px 40px rgba(0,0,0,.45)}
+.cert-title{font:700 12px Arial,sans-serif;letter-spacing:2.5px;text-transform:uppercase;color:#8c5412}
+.cert-name{font:700 28px Georgia,serif;margin:8px 0;color:#5a1f52}
+.cert-body{font:14px/1.6 Arial,sans-serif}
 
 .game-area{position:relative;min-height:110px;display:flex;justify-content:center;align-items:center;gap:14px;flex-wrap:wrap;margin:16px 0}
 #noBtn{transition:transform .18s ease}
@@ -152,12 +167,70 @@ textarea{width:100%;min-height:110px;border-radius:14px;border:1px solid rgba(24
       <div class="tag">2027 VIP Perks</div>
       <h2>Tap Your 4 Love Coupons 🎟️</h2>
       <div class="coupons" id="couponsBox"></div>
-      <button type="button" onclick="window.goTo(4)">EK SAWAAL HAI… 😜</button>
+      <button type="button" onclick="window.goTo(4)">OPEN WHEN… NOTES 💌</button>
     </div>
   </section>
 
-  <!-- 4: Funny Mini-Game -->
+  <!-- 4: Open When... Notes + Spin Mood Wheel -->
   <section class="scene" id="s4">
+    <div class="card3d">
+      <div class="tag">Emergency Kit • 2027</div>
+      <h2>“Open When…” Mini Notes 🥺💜</h2>
+      <p>Jab bhi yaad aaye ya mood off ho, sahi card par tap karo.</p>
+      <div class="coupons" id="openWhenBox"></div>
+
+      <div class="spin-box">
+        <div class="tag">2027 Mood Wheel</div>
+        <button type="button" onclick="window.spinMood()">SPIN SURPRISE 🎡</button>
+        <div class="spin-res" id="spinRes">Tap karke dekho aaj kya order niklega!</div>
+      </div>
+
+      <button type="button" onclick="window.goTo(5)">FUNNY & LOVE QUIZ 😜</button>
+    </div>
+  </section>
+
+  <!-- 5: Funny & Love Quiz + Love Meter -->
+  <section class="scene" id="s5">
+    <div class="card3d">
+      <div class="tag">Rapid Fire • Laddu Edition</div>
+      <h2>3 Funny & Pyaare Sawaal 😜❤️</h2>
+
+      <div class="quiz-box">
+        <div class="quiz-q">1. 2027 mein ladai ke baad sabse pehle kaun sorry bolega?</div>
+        <button type="button" class="chip" onclick="window.quizAns(1,'Sahi pakde! Waise bhi main hi bolta hoon 😂💜')">Tum (Always!)</button>
+        <button type="button" class="chip" onclick="window.quizAns(1,'Jhooti! Ye miracle sirf sapne mein hoga 😂')">Main (Laddu)</button>
+        <button type="button" class="chip" onclick="window.quizAns(1,'Best option! Momos ke saath compromise 🥟❤️')">Dono momos kha ke</button>
+        <div class="quiz-ans" id="qa1"></div>
+      </div>
+
+      <div class="quiz-box">
+        <div class="quiz-q">2. Hamari 2027 ki perfect date kaunsi hogi?</div>
+        <button type="button" class="chip" onclick="window.quizAns(2,'Done! Ice-cream aur momos meri taraf se 🍨')">Ice-Cream / Momos</button>
+        <button type="button" class="chip" onclick="window.quizAns(2,'Arijit song + long drive = pure heaven 🚗🎶')">Long Drive + Songs</button>
+        <button type="button" class="chip" onclick="window.quizAns(2,'Sirf tumhari baatein aur hasi kaafi hai 🥺💗')">Lambhi Baatein</button>
+        <div class="quiz-ans" id="qa2"></div>
+      </div>
+
+      <div class="quiz-box">
+        <div class="quiz-q">3. 2027 mein pyaar kitna rahega?</div>
+        <button type="button" class="chip" onclick="window.quizAns(3,'Infinity+ locked! Ab wapas nahi ja sakti ❤️🔒')">Infinity+</button>
+        <button type="button" class="chip" onclick="window.quizAns(3,'Arre zyada nakhre nahi! Full 1000% karna padega 😜')">Thoda sa</button>
+        <div class="quiz-ans" id="qa3"></div>
+      </div>
+
+      <div style="margin-top:16px">
+        <div class="tag">Love Meter</div>
+        <div class="meter-wrap"><div class="meter-fill" id="meterFill"></div></div>
+        <button type="button" onclick="window.fillMeter()">TAP TO FILL PYAAR ❤️</button>
+        <div class="status" id="meterStatus">10% loaded...</div>
+      </div>
+
+      <button type="button" onclick="window.goTo(6)">EK AAKHIRI SAWAAL… 🥺</button>
+    </div>
+  </section>
+
+  <!-- 6: Runaway NO Game -->
+  <section class="scene" id="s6">
     <div class="card3d">
       <div class="tag">Honest Test • 2027</div>
       <h2>Kya Tum 2027 Mein Bhi Mujhe Sabse Zyada Pyaar Karogi? 🥺💜</h2>
@@ -167,12 +240,12 @@ textarea{width:100%;min-height:110px;border-radius:14px;border:1px solid rgba(24
         <button type="button" class="ghost" id="noBtn" onclick="window.moveNo()" onmouseover="window.moveNo()">NAHI 😜</button>
       </div>
       <div class="status" id="yesStatus"></div>
-      <button type="button" onclick="window.goTo(5)">OPEN SECRET LETTER 💌</button>
+      <button type="button" onclick="window.goTo(7)">OPEN SECRET LETTER 💌</button>
     </div>
   </section>
 
-  <!-- 5: Letter + Promises + WhatsApp Reply -->
-  <section class="scene" id="s5">
+  <!-- 7: Letter + Certificate + Hugs + WhatsApp Reply -->
+  <section class="scene" id="s7">
     <div class="card3d">
       <div class="tag">Only For Sonam</div>
       <h2>Tap The Envelope 💌</h2>
@@ -194,6 +267,17 @@ Your Person 💜</div>
         <span class="pill">💜 Always On Your Side</span>
       </div>
 
+      <div class="cert">
+        <div class="cert-title">Official 2027 Award</div>
+        <div class="cert-name">Sonam (Laddu)</div>
+        <div class="cert-body">Awarded for being the <strong>Best Drama Queen 😂</strong>, <strong>Cutest Smile Winner ✨</strong> &amp; <strong>Favourite Human of 2027 ❤️</strong>.</div>
+      </div>
+
+      <div style="margin:12px 0">
+        <button type="button" onclick="window.sendHug()">SEND VIRTUAL HUG 🤗</button>
+        <div class="status" id="hugStatus">Hugs Sent: 0</div>
+      </div>
+
       <div class="reply-box">
         <div class="tag" style="margin-bottom:8px">Apni Baat Yahan Likho</div>
         <button type="button" class="chip" onclick="window.setReply('Happy 2027! Tum bhi kam tang kiya karo 😂❤️')">😜 Funny</button>
@@ -205,18 +289,20 @@ Your Person 💜</div>
         </div>
         <div class="status" id="replyStatus"></div>
       </div>
-      <button type="button" style="margin-top:12px" onclick="window.goTo(6)">GRAND FINALE ✨</button>
+      <button type="button" style="margin-top:12px" onclick="window.goTo(8)">GRAND FINALE ✨</button>
     </div>
   </section>
 
-  <!-- 6: Finale -->
-  <section class="scene" id="s6">
+  <!-- 8: Finale -->
+  <section class="scene" id="s8">
     <div class="card3d">
       <div class="tag">Forever & Always</div>
       <h1>Happy New Year<br>2027, Laddu!</h1>
       <p>Keep shining, keep annoying me, Sonam madam. 💖💜💛</p>
       <a class="btn-link" href="https://open.spotify.com/search/Arijit%20Singh%20romantic" target="_blank" rel="noopener">ARIJIT QUEUE 🎧</a>
+      <button type="button" class="ghost" onclick="window.copyWish()">COPY WISH LINE 📋</button>
       <button type="button" class="ghost" onclick="window.goTo(0)">REPLAY ↻</button>
+      <div class="status" id="copyStatus"></div>
     </div>
   </section>
 </main>
@@ -224,7 +310,7 @@ Your Person 💜</div>
 <script>
 (function(){
   const WA = "917014467721";
-  const TOTAL = 7;
+  const TOTAL = 9;
   const MEMORIES = [
     {src:"photo-1.jpg",t:"Memory 01 • Cake & masti",n:"2027 mein har subah tumhari muskaan se shuru ho. ☀️❤️"},
     {src:"photo-2.jpg",t:"Memory 02 • Cream wali shararat",n:"Naye saal mein drama kam, yaadein zyada! 🎬😂"},
@@ -243,111 +329,15 @@ Your Person 💜</div>
     "Unlimited Tight Hugs Voucher 🤗",
     "Long Drive / Late Night Call Pass 🌙"
   ];
-  let idx = 0, pIdx = 0, auto = true, sec = 0, noCount = 0;
-  const audio = new Audio("arijit-song.mp3");
-  audio.loop = true;
-
-  function renderPhoto(){
-    const m = MEMORIES[pIdx];
-    const img = document.getElementById("photoEl");
-    img.style.animation = "none";
-    img.src = m.src;
-    setTimeout(()=>{ img.style.animation = "kenBurns 9s ease-in-out infinite alternate"; }, 20);
-    document.getElementById("reelTag").textContent = "10 Memories • " + (pIdx+1) + " / 10";
-    document.getElementById("capTitle").textContent = m.t;
-    document.getElementById("capNy").textContent = "“" + m.n + "”";
-    document.querySelectorAll(".dot").forEach((d,i)=>d.classList.toggle("active",i===pIdx));
-  }
-
-  const dots = document.getElementById("dots");
-  MEMORIES.forEach((_,i)=>{ const b=document.createElement("button"); b.type="button"; b.className="dot"+(i===0?" active":""); b.onclick=()=>{pIdx=i;renderPhoto();}; dots.appendChild(b); });
-
-  const cBox = document.getElementById("couponsBox");
-  COUPONS.forEach((txt,i)=>{ const d=document.createElement("div"); d.className="coupon"; d.textContent="Coupon 0"+(i+1)+" — Tap to Reveal ✨"; d.onclick=()=>{d.classList.add("open");d.textContent=txt;}; cBox.appendChild(d); });
-
-  window.goTo = function(n){
-    document.getElementById("s"+idx).classList.remove("active");
-    idx = ((n%TOTAL)+TOTAL)%TOTAL;
-    document.getElementById("s"+idx).classList.add("active");
-    document.getElementById("bar").style.width = ((idx+1)/TOTAL*100)+"%";
-    if(idx===1) renderPhoto();
-    scrollTo(0,0);
-  };
-  window.goScene = function(d){ window.goTo(idx+d); };
-  window.stepPhoto = function(d){ pIdx=(pIdx+d+MEMORIES.length)%MEMORIES.length; renderPhoto(); };
-  window.unlockGate = function(){
-    const v = document.getElementById("passInput").value.trim().toLowerCase();
-    if(v==="laddu"||v==="sonam"){ window.goTo(1); }
-    else { document.getElementById("lockStatus").textContent="Hint: laddu (ya SKIP dabao)"; }
-  };
-  window.moveNo = function(){
-    noCount++;
-    const x = Math.round((Math.random()*160)-80);
-    const y = Math.round((Math.random()*70)-35);
-    document.getElementById("noBtn").style.transform = "translate("+x+"px,"+y+"px)";
-    document.getElementById("yesStatus").textContent = noCount > 2 ? "Haaye itni zid! HAAN hi dabana padega 😂💜" : "Pakad ke dikhao! 😜";
-  };
-  window.sayYes = function(){
-    document.getElementById("yesStatus").textContent = "Mujhe pata tha! Love you Laddu ❤️✨";
-    setTimeout(()=>window.goTo(5), 650);
-  };
-  window.openLetter = function(){ document.getElementById("letter").classList.add("open"); };
-  window.toggleAuto = function(){ auto=!auto; document.getElementById("autoBtn").textContent=auto?"Pause":"Auto"; };
-  window.toggleSong = function(){
-    const b=document.getElementById("musicBtn");
-    if(audio.paused){ audio.play().then(()=>{b.textContent="Song: On";}).catch(()=>{b.textContent="Song: N/A";}); }
-    else { audio.pause(); b.textContent="Song: Off"; }
-  };
-  window.setReply = function(t){ document.getElementById("replyText").value=t; };
-  window.sendWA = function(){
-    const t=document.getElementById("replyText").value.trim();
-    if(!t){ document.getElementById("replyStatus").textContent="Pehle kuch likh lo!"; return; }
-    open("https://wa.me/"+WA+"?text="+encodeURIComponent("Happy New Year 2027 ❤️ "+t),"_blank");
-  };
-
-  // Swipe support for photos
-  let tx = 0;
-  const st = document.getElementById("swipeStage");
-  st.addEventListener("touchstart", e=>{ tx = e.touches[0].clientX; }, {passive:true});
-  st.addEventListener("touchend", e=>{
-    const dx = e.changedTouches[0].clientX - tx;
-    if(Math.abs(dx) > 45) window.stepPhoto(dx < 0 ? 1 : -1);
-  }, {passive:true});
-
-  // Floating hearts
-  const fl = document.getElementById("floatLayer");
-  const gl = ["💜","✨","💗","💛","🌸"];
-  for(let i=0;i<14;i++){
-    const h = document.createElement("span");
-    h.className = "heart";
-    h.textContent = gl[i%gl.length];
-    h.style.left = (Math.random()*100)+"%";
-    h.style.animationDuration = (9+Math.random()*8)+"s";
-    h.style.animationDelay = (-Math.random()*10)+"s";
-    fl.appendChild(h);
-  }
-
-  // Tap sparkles
-  document.addEventListener("pointerdown", e=>{
-    if(e.target.closest("button,a,input,textarea,video")) return;
-    const s = document.createElement("span");
-    s.className = "spark";
-    s.textContent = gl[Math.floor(Math.random()*gl.length)];
-    s.style.left = e.clientX+"px";
-    s.style.top = e.clientY+"px";
-    document.body.appendChild(s);
-    setTimeout(()=>s.remove(), 700);
-  });
-
-  setInterval(()=>{
-    const diff = Math.max(0, new Date("2027-01-01T00:00:00").getTime() - Date.now());
-    cdD.textContent = String(Math.floor(diff/86400000)).padStart(2,"0");
-    cdH.textContent = String(Math.floor((diff%86400000)/3600000)).padStart(2,"0");
-    cdM.textContent = String(Math.floor((diff%3600000)/60000)).padStart(2,"0");
-    cdS.textContent = String(Math.floor((diff%60000)/1000)).padStart(2,"0");
-    if(auto){ sec++; clock.textContent=String(Math.floor(sec/60)).padStart(2,"0")+":"+String(sec%60).padStart(2,"0"); }
-  },1000);
-})();
-</script>
-</body>
-</html>
+  const OPEN_WHEN = [
+    {q:"Open when gussa ho 😤",a:"Thoda sa paani piyo, phir bhi gussa ho toh mujhe daant lo — par chhodna mat! ❤️"},
+    {q:"Open when miss kar rahi ho 🥺",a:"Bas ek call ya 'hello' bhej do, main wahin milunga. 💜"},
+    {q:"Open when neend na aaye 🌙",a:"Arijit song lagao aur socho — 2027 mein hum kitni yaadein banayenge. ✨"},
+    {q:"Open when mood off ho 🌧️",a:"Tumhari smile mera favourite sunshine hai — jaldi has do, Laddu! 😊"}
+  ];
+  const MOODS = [
+    "Aaj momos party tumhari taraf se! 😂🥟",
+    "10 sec tight hug due — yaad rakhna! 🤗❤️",
+    "Abhi ek pyaari si selfie bhejo! 📸✨",
+    "Next date par Arijit playlist + long drive! 🚗🎶",
+   
